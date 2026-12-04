@@ -591,27 +591,33 @@ def procesar_y_categorizar(contenido):
             if j < len(lineas):
                 url_canal = lineas[j].strip()
 
-            txt = normalizar_texto(f"{info} {url_canal}")
-            if "MAR DEL PLATA" in txt or "MARDELPLATA" in txt:
-                cat = "MAR DEL PLATA"
+            # Verificamos si ya trae un group-title (como los canales de YouTube)
+            match_grupo = re.search(r'group-title="([^"]+)"', info, re.I)
+            if match_grupo:
+                cat = match_grupo.group(1) # Respeta la categoría existente
             else:
-                cat = "VARIOS"
-                for pais in PAISES_OBJETIVO:
-                    if pais.upper() in info.upper():
-                        cat = pais
-                        break
+                txt = normalizar_texto(f"{info} {url_canal}")
+                if "MAR DEL PLATA" in txt or "MARDELPLATA" in txt:
+                    cat = "MAR DEL PLATA"
+                else:
+                    cat = "VARIOS"
+                    for pais in PAISES_OBJETIVO:
+                        if pais.upper() in info.upper():
+                            cat = pais
+                            break
 
-            if 'group-title="' in info:
-                ini = info.find('group-title="') + 13
-                fin = info.find('"', ini)
-                nueva = info[:ini] + cat + info[fin:]
-            else:
-                nueva = info.replace("#EXTINF:-1", f'#EXTINF:-1 group-title="{cat}"')
+                if 'group-title="' in info:
+                    ini = info.find('group-title="') + 13
+                    fin = info.find('"', ini)
+                    nueva = info[:ini] + cat + info[fin:]
+                else:
+                    nueva = info.replace("#EXTINF:-1", f'#EXTINF:-1 group-title="{cat}"')
+                info = nueva
 
             m = re.search(r',(.+)$', info)
             nombre = m.group(1).strip() if m else "Canal Desconocido"
 
-            bloque = [nueva] + extras
+            bloque = [info] + extras
             if url_canal:
                 bloque.append(url_canal)
             lista.append((nombre, "\n".join(bloque) + "\n\n"))
