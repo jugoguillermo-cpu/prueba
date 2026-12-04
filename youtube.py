@@ -1,5 +1,6 @@
 # ============================================================
-# Generador automático de M3U cada 20 minutos (Local)
+# Generador de M3U con streams EN VIVO de YouTube (SIN API KEY)
+# Actualización automática cada 1 hora
 # ============================================================
 import datetime
 import os
@@ -9,12 +10,12 @@ import yt_dlp
 
 # ------------------------- CONFIGURACIÓN -------------------------
 CATEGORIAS_ELEGIDAS = ["futbol", "noticias", "deportes", "musica", "series", "peliculas"]
-CONSULTA_LIBRE = ""
-SUFIJO_PAIS = "argentina"
-REGION = "AR"
+CONSULTA_LIBRE = ""            # Ej: "festivales argentina" (ignora las categorías)
+SUFIJO_PAIS = "argentina"      # Se agrega a cada búsqueda
+REGION = "AR"                  # "AR", "MX", "ES", "CO", "CL"...
 MAX_POR_CATEGORIA = 10
 ARCHIVO_M3U = "lista2.m3u"
-INTERVALO_MINUTOS = 20
+INTERVALO_MINUTOS = 60         # <--- Configurado a 1 hora (60 minutos)
 # -----------------------------------------------------------------
 
 CATEGORIAS = {
@@ -60,11 +61,13 @@ opts_busqueda = {
     "skip_download": True,
 }
 
+# Opciones con soporte para cookies locales (necesario para la nube)
 opts_extraccion = {
     "quiet": True,
     "no_warnings": True,
     "format": "best",
     "skip_download": True,
+    "cookiefile": "cookies.txt",  # Archivo de cookies para evitar el bloqueo de YouTube
     "extractor_args": {"youtube": {"player_client": ["android", "ios"]}},
 }
 
@@ -88,7 +91,7 @@ def limpiar(texto):
     return " ".join(str(texto).replace('"', "'").replace(",", " ").split())
 
 def generar_lista():
-    print(f"\n🔄 [{datetime.datetime.now():%Y-%m-%d %H:%M:%S}] Generando nueva lista...")
+    print(f"\n🔄 [{datetime.datetime.now():%Y-%m-%d %H:%M:%S}] Generando lista2.m3u...")
     if CONSULTA_LIBRE.strip():
         busquedas = {"búsqueda": [CONSULTA_LIBRE.strip()]}
     else:
@@ -152,16 +155,16 @@ def generar_lista():
     with open(ARCHIVO_M3U, "w", encoding="utf-8") as f:
         f.write("\n".join(lineas) + "\n")
 
-    print(f"✨ Actualizado: {total} canales guardados en {ARCHIVO_M3U}")
+    print(f"✨ ¡Listo! {total} canales guardados en {ARCHIVO_M3U}")
 
-# --------------------------- BUCLE PRINCIPAL ---------------------------
+# --------------------------- BUCLE LOCAL ---------------------------
 if __name__ == "__main__":
-    print(f"🚀 Iniciando automatización. Se actualizará cada {INTERVALO_MINUTOS} minutos.")
+    print(f"🚀 Iniciando automatización local. Se actualizará cada {INTERVALO_MINUTOS} minutos.")
     while True:
         try:
             generar_lista()
         except Exception as e:
             print(f"❌ Error en el ciclo: {e}")
         
-        print(esperando := f"⏳ Esperando {INTERVALO_MINUTOS} minutos para la próxima actualización...\n")
+        print(f"⏳ Esperando {INTERVALO_MINUTOS} minutos para la próxima ejecución...\n")
         time.sleep(INTERVALO_MINUTOS * 60)
