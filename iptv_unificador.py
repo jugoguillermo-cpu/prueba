@@ -125,7 +125,7 @@ async def buscar_opciones_canal(page, nombre_canal, url_fuente,
     opciones = {}
     vistos = vistos if vistos is not None else {url_fuente.split("#")[0]}
     enlaces_vistos = set()
-    busquedas = []  # Inicializamos la variable para evitar UnboundLocalError
+    busquedas = []  # <--- Inicializada aquí para evitar el UnboundLocalError
 
     try:
         print(f"[*] [{nombre_canal}] Abriendo fuente: {url_fuente}")
