@@ -1,0 +1,4 @@
+playwright
+PyGithub
+requests
+nest-asyncio
