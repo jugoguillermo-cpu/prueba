@@ -2,4 +2,3 @@ playwright
 PyGithub
 requests
 nest-asyncio
-yt-dlp
