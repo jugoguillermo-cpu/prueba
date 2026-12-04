@@ -3,9 +3,7 @@ import re
 import os
 import requests
 import nest_asyncio
-from urllib.parse import urlparse, quote_plus
-import datetime
-import yt_dlp
+from urllib.parse import urlparse
 from playwright.async_api import async_playwright
 from github import Github, Auth
 from github import GithubException
@@ -13,7 +11,7 @@ from github import GithubException
 nest_asyncio.apply()
 
 # ==========================================
-# 1. CONFIGURACIÓN GENERAL
+# 1. CONFIGURACIÓN
 # ==========================================
 EN_GITHUB_ACTIONS = os.environ.get("GITHUB_ACTIONS", "").lower() == "true"
 
@@ -27,7 +25,7 @@ CARPETA_LOCAL = "./listas" if EN_GITHUB_ACTIONS else r"C:/Users/gui/Desktop/mis 
 ARCHIVO_SCRAPER_TEMPORAL = "canales_extraidos.m3u"
 ARCHIVO_FINAL_UNIFICADO = NOMBRE_ARCHIVO_GITHUB
 
-# Páginas "fuente" -> NOMBRE FIJO del canal (Playwright)
+# Páginas "fuente" -> NOMBRE FIJO del canal
 FUENTES_DEPORTES = {
     "https://tvlibreonline.st/en-vivo/espn-premium/": "ESPN PREMIUM",
     "https://tvlibreonline.st/en-vivo/tyc-sports/": "TYC SPORTS",
@@ -74,64 +72,7 @@ UA_NAV = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 
 
 # ==========================================
-# 1.bis CONFIGURACIÓN YOUTUBE (SIN API KEY)
-# ==========================================
-CATEGORIAS_ELEGIDAS_YT = ["futbol", "noticias", "deportes", "musica", "series", "peliculas"]
-CONSULTA_LIBRE_YT = ""
-SUFIJO_PAIS_YT = "argentina"
-REGION_YT = "AR"
-MAX_POR_CATEGORIA_YT = 10
-
-CATEGORIAS_YT = {
-    "futbol": [
-        "fútbol en vivo",
-        "partido en vivo hoy",
-        "liga profesional argentina en vivo",
-        "copa libertadores sudamericana en vivo",
-        "relato partido en vivo radio",
-    ],
-    "noticias": "noticias en vivo",
-    "deportes": "deportes en vivo",
-    "festivales": "festivales en vivo",
-    "peliculas": "películas completas en español en vivo",
-    "musica": "música en vivo radio 24/7",
-    "series": "series en español en vivo 24/7",
-    "dibujos": "dibujos animados en español en vivo 24/7",
-    "documentales": "documentales en español en vivo",
-    "humor": "comedia humor en vivo 24/7",
-    "telenovelas": "telenovelas en español en vivo",
-    "podcast": "charla podcast en vivo en español",
-}
-
-FUTBOL_PALABRAS = [
-    "fútbol", "futbol", "partido", "liga profesional", "libertadores",
-    "sudamericana", "champions", "premier league", "laliga", "la liga",
-    "serie a", "bundesliga", "selección", "eliminatorias", "mundial",
-    "copa argentina", "primera nacional", "river plate", "boca juniors",
-    "racing club", "independiente", "san lorenzo", "gol ", "goles",
-    "relato", "en la cancha",
-]
-
-FILTRO_EN_VIVO = "EgJAAQ%3D%3D"
-
-opts_busqueda_yt = {
-    "quiet": True,
-    "no_warnings": True,
-    "extract_flat": True,
-    "skip_download": True,
-}
-
-opts_extraccion_yt = {
-    "quiet": True,
-    "no_warnings": True,
-    "format": "best",
-    "skip_download": True,
-    "extractor_args": {"youtube": {"player_client": ["android", "ios"]}},
-}
-
-
-# ==========================================
-# 1.ter FUNCIONES AUXILIARES
+# 1.b NOMBRES
 # ==========================================
 def slug_nombre(url):
     path = urlparse(url).path.rstrip("/")
@@ -148,41 +89,6 @@ def nombre_opcion(texto, n):
     if not re.search(r"opci[oó]n", texto, re.I) and len(texto) > 40:
         return f"Opción {n} - {texto[:40]}"
     return texto[:70]
-
-
-def normalizar_texto(texto):
-    if not texto:
-        return ""
-    for o, d in {'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u',
-                 'Á': 'A', 'É': 'E', 'Í': 'I', 'Ó': 'O', 'Ú': 'U'}.items():
-        texto = texto.replace(o, d)
-    return texto.upper()
-
-
-def es_futbol(texto):
-    t = f" {texto.lower()} "
-    return any(p in t for p in FUTBOL_PALABRAS)
-
-
-def limpiar(texto):
-    return " ".join(str(texto).replace('"', "'").replace(",", " ").split())
-
-
-def buscar_ids_en_vivo(consulta, region="", maximo=10):
-    url = (
-        f"https://www.youtube.com/results?search_query={quote_plus(consulta)}"
-        f"&sp={FILTRO_EN_VIVO}&hl=es"
-    )
-    if region:
-        url += f"&gl={region.upper()}"
-    opts = dict(opts_busqueda_yt, playlistend=maximo)
-    with yt_dlp.YoutubeDL(opts) as ydl:
-        info = ydl.extract_info(url, download=False)
-    ids = []
-    for e in (info or {}).get("entries", []) or []:
-        if e and e.get("id") and e.get("live_status") in (None, "is_live"):
-            ids.append(e["id"])
-    return ids[:maximo]
 
 
 async def recolectar_busquedas(page, base, vistos):
@@ -219,7 +125,7 @@ async def buscar_opciones_canal(page, nombre_canal, url_fuente,
     opciones = {}
     vistos = vistos if vistos is not None else {url_fuente.split("#")[0]}
     enlaces_vistos = set()
-    busquedas = []
+    busquedas = []  # <--- Inicializada aquí para evitar el UnboundLocalError
 
     try:
         print(f"[*] [{nombre_canal}] Abriendo fuente: {url_fuente}")
@@ -487,92 +393,17 @@ async def escanear_canales_deportes(diccionario_canales, ruta_archivo_salida):
 
 
 # ==========================================
-# 3.bis FASE YOUTUBE (yt-dlp)
-# ==========================================
-def extraer_streams_youtube_a_archivo(ruta_archivo_salida):
-    print("\n--- FASE YOUTUBE: Extrayendo streams en vivo de YouTube con yt-dlp ---")
-    if CONSULTA_LIBRE_YT.strip():
-        busquedas = {"búsqueda": [CONSULTA_LIBRE_YT.strip()]}
-    else:
-        elegidas = CATEGORIAS_ELEGIDAS_YT or list(CATEGORIAS_YT.keys())
-        busquedas = {}
-        for c in elegidas:
-            if c not in CATEGORIAS_YT:
-                continue
-            qs = CATEGORIAS_YT[c]
-            qs = [qs] if isinstance(qs, str) else qs
-            busquedas[c] = [f"{q} {SUFIJO_PAIS_YT}".strip() for q in qs]
-
-    lineas_nuevas = []
-    total = 0
-    vistos = set()
-
-    try:
-        with yt_dlp.YoutubeDL(opts_extraccion_yt) as ydl_ext:
-            for categoria, consultas in busquedas.items():
-                print(f"\n🔎 YouTube [{categoria}]: {len(consultas)} búsqueda(s)...")
-                ids = []
-                for consulta in consultas:
-                    try:
-                        for i in buscar_ids_en_vivo(consulta, REGION_YT, MAX_POR_CATEGORIA_YT):
-                            if i not in ids:
-                                ids.append(i)
-                    except Exception as e:
-                        print(f"   ❌ Error en búsqueda '{consulta}': {e}")
-                ids = ids[: MAX_POR_CATEGORIA_YT * (2 if categoria == "futbol" else 1)]
-
-                for vid in ids:
-                    if vid in vistos:
-                        continue
-                    vistos.add(vid)
-                    try:
-                        info = ydl_ext.extract_info(
-                            f"https://www.youtube.com/watch?v={vid}", download=False
-                        )
-                    except Exception:
-                        continue
-
-                    if not info or not info.get("is_live") or not info.get("url"):
-                        continue
-
-                    titulo = limpiar(info.get("title", "Sin título"))
-                    canal = limpiar(info.get("uploader") or info.get("channel") or "Canal")
-                    thumbs = info.get("thumbnails") or []
-                    logo = thumbs[-1]["url"] if thumbs else (info.get("thumbnail") or "")
-
-                    grupo = "Fútbol" if (categoria == "futbol" or es_futbol(titulo)) else categoria.capitalize()
-                    
-                    attr = f'tvg-name="{canal}" group-title="{grupo}"'
-                    if logo:
-                        attr += f' tvg-logo="{logo}"'
-                    
-                    lineas_nuevas.append(f"#EXTINF:-1 {attr},{titulo} [{canal}]")
-                    lineas_nuevas.append(info["url"])
-                    lineas_nuevas.append("")
-                    total += 1
-                    print(f"   ✅ {'⚽ ' if grupo == 'Fútbol' else ''}{titulo[:70]}")
-
-        if total > 0:
-            contenido_existente = ""
-            if os.path.exists(ruta_archivo_salida):
-                with open(ruta_archivo_salida, "r", encoding="utf-8") as f:
-                    contenido_existente = f.read()
-
-            with open(ruta_archivo_salida, "a", encoding="utf-8") as f:
-                if not contenido_existente.strip():
-                    f.write("#EXTM3U\n\n")
-                for l in lineas_nuevas:
-                    f.write(l + "\n")
-            print(f"\n✨ YouTube completado: {total} streams añadidos a {ruta_archivo_salida}")
-        else:
-            print("\n⚠️ No se encontraron streams activos de YouTube en esta ejecución.")
-    except Exception as e:
-        print(f"❌ Error general en la extracción de YouTube: {e}")
-
-
-# ==========================================
 # 4. FASE 2: PROCESAR, CATEGORIZAR Y UNIFICAR
 # ==========================================
+
+def normalizar_texto(texto):
+    if not texto:
+        return ""
+    for o, d in {'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u',
+                 'Á': 'A', 'É': 'E', 'Í': 'I', 'Ó': 'O', 'Ú': 'U'}.items():
+        texto = texto.replace(o, d)
+    return texto.upper()
+
 
 def procesar_y_categorizar(contenido):
     lista = []
@@ -591,33 +422,27 @@ def procesar_y_categorizar(contenido):
             if j < len(lineas):
                 url_canal = lineas[j].strip()
 
-            # Verificamos si ya trae un group-title (como los canales de YouTube)
-            match_grupo = re.search(r'group-title="([^"]+)"', info, re.I)
-            if match_grupo:
-                cat = match_grupo.group(1) # Respeta la categoría existente
+            txt = normalizar_texto(f"{info} {url_canal}")
+            if "MAR DEL PLATA" in txt or "MARDELPLATA" in txt:
+                cat = "MAR DEL PLATA"
             else:
-                txt = normalizar_texto(f"{info} {url_canal}")
-                if "MAR DEL PLATA" in txt or "MARDELPLATA" in txt:
-                    cat = "MAR DEL PLATA"
-                else:
-                    cat = "VARIOS"
-                    for pais in PAISES_OBJETIVO:
-                        if pais.upper() in info.upper():
-                            cat = pais
-                            break
+                cat = "VARIOS"
+                for pais in PAISES_OBJETIVO:
+                    if pais.upper() in info.upper():
+                        cat = pais
+                        break
 
-                if 'group-title="' in info:
-                    ini = info.find('group-title="') + 13
-                    fin = info.find('"', ini)
-                    nueva = info[:ini] + cat + info[fin:]
-                else:
-                    nueva = info.replace("#EXTINF:-1", f'#EXTINF:-1 group-title="{cat}"')
-                info = nueva
+            if 'group-title="' in info:
+                ini = info.find('group-title="') + 13
+                fin = info.find('"', ini)
+                nueva = info[:ini] + cat + info[fin:]
+            else:
+                nueva = info.replace("#EXTINF:-1", f'#EXTINF:-1 group-title="{cat}"')
 
             m = re.search(r',(.+)$', info)
             nombre = m.group(1).strip() if m else "Canal Desconocido"
 
-            bloque = [info] + extras
+            bloque = [nueva] + extras
             if url_canal:
                 bloque.append(url_canal)
             lista.append((nombre, "\n".join(bloque) + "\n\n"))
@@ -634,7 +459,7 @@ def unificar_todo():
     try:
         ruta_temp = os.path.join(CARPETA_LOCAL, ARCHIVO_SCRAPER_TEMPORAL)
         if os.path.exists(ruta_temp):
-            print("📦 Procesando canales extraídos (Deportes Web + YouTube)...")
+            print("📦 Procesando canales de deportes...")
             with open(ruta_temp, 'r', encoding='utf-8') as f:
                 canales_totales.extend(procesar_y_categorizar(f.read()))
 
@@ -701,23 +526,18 @@ def subir_a_github(archivo_local_path, repo_nombre_completo, token, ruta_en_repo
 
 
 # ==========================================
-# EJECUCIÓN PRINCIPAL
+# EJECUCIÓN
 # ==========================================
 
 async def main():
     if not os.path.exists(CARPETA_LOCAL):
         os.makedirs(CARPETA_LOCAL)
 
-    ruta_temp = os.path.join(CARPETA_LOCAL, ARCHIVO_SCRAPER_TEMPORAL)
-
-    # 1. Escanear canales de deportes mediante Playwright
     canales_a_escanear = await buscar_todas_las_opciones(FUENTES_DEPORTES)
+
+    ruta_temp = os.path.join(CARPETA_LOCAL, ARCHIVO_SCRAPER_TEMPORAL)
     await escanear_canales_deportes(canales_a_escanear, ruta_temp)
 
-    # 2. Extraer directos de YouTube con yt-dlp y agregarlos al archivo temporal
-    extraer_streams_youtube_a_archivo(ruta_temp)
-
-    # 3. Unificar todo (Deportes + YouTube + Externos) y subir a GitHub
     if unificar_todo():
         ruta_final = os.path.join(CARPETA_LOCAL, ARCHIVO_FINAL_UNIFICADO)
         subir_a_github(ruta_final, GITHUB_REPO_COMPLETO, GITHUB_TOKEN, NOMBRE_ARCHIVO_GITHUB)
