@@ -21,9 +21,10 @@ GITHUB_REPO_NAME = "prueba"
 GITHUB_REPO_COMPLETO = os.environ.get("GITHUB_REPOSITORY", f"{GITHUB_OWNER}/{GITHUB_REPO_NAME}")
 NOMBRE_ARCHIVO_GITHUB = "lista.m3u"
 
-CARPETA_LOCAL = "./listas" if EN_GITHUB_ACTIONS else r"C:/Users/gui/Desktop/mis listtas"
+CARPETA_LOCAL = "./listas" if EN_GITHUB_ACTIONS else r"C:/Users/gui/Desktop/mis listas"
 ARCHIVO_SCRAPER_TEMPORAL = "canales_extraidos.m3u"
-ARCHIVO_FINAL_UNIFICADO = "lista_unificada.m3u"
+# Apunta al mismo nombre para que coincida perfectamente al subirlo
+ARCHIVO_FINAL_UNIFICADO = NOMBRE_ARCHIVO_GITHUB
 
 # Páginas "fuente" -> NOMBRE FIJO del canal
 FUENTES_DEPORTES = {
