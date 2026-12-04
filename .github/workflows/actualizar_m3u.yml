@@ -3,7 +3,7 @@ name: Actualizar M3U Automático
 on:
   schedule:
     - cron: '*/20 * * * *'  # Se ejecuta cada 20 minutos
-  workflow_dispatch:      # Permite ejecutarlo manualmente desde GitHub
+  workflow_dispatch:      # Permite dispararlo a mano desde la pestaña Actions en GitHub
 
 jobs:
   actualizar:
@@ -22,12 +22,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install yt-dlp
 
-      - name: Ejecutar script generador
-        run: python generar_lista.py  # Asegúrate de nombrar tu script así o ajusta este nombre
+      - name: Ejecutar script
+        run: python youtube.py  # <--- Apunta directamente a tu archivo
 
-      - name: Guardar y subir cambios al repositorio
+      - name: Guardar y subir cambios a GitHub
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add lista2.m3u
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update lista2.m3u cada 20 min" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update lista2.m3u desde youtube.py" && git push)
