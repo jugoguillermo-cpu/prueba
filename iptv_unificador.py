@@ -23,7 +23,6 @@ NOMBRE_ARCHIVO_GITHUB = "lista.m3u"
 
 CARPETA_LOCAL = "./listas" if EN_GITHUB_ACTIONS else r"C:/Users/gui/Desktop/mis listas"
 ARCHIVO_SCRAPER_TEMPORAL = "canales_extraidos.m3u"
-# Apunta al mismo nombre para que coincida perfectamente al subirlo
 ARCHIVO_FINAL_UNIFICADO = NOMBRE_ARCHIVO_GITHUB
 
 # Páginas "fuente" -> NOMBRE FIJO del canal
@@ -126,6 +125,7 @@ async def buscar_opciones_canal(page, nombre_canal, url_fuente,
     opciones = {}
     vistos = vistos if vistos is not None else {url_fuente.split("#")[0]}
     enlaces_vistos = set()
+    busquedas = []  # Inicializamos la variable para evitar UnboundLocalError
 
     try:
         print(f"[*] [{nombre_canal}] Abriendo fuente: {url_fuente}")
