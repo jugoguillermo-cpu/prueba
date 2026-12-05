@@ -125,7 +125,7 @@ async def buscar_opciones_canal(page, nombre_canal, url_fuente,
     opciones = {}
     vistos = vistos if vistos is not None else {url_fuente.split("#")[0]}
     enlaces_vistos = set()
-    busquedas = []
+    busquedas = []  # <--- Inicializada aquí para evitar el UnboundLocalError
 
     try:
         print(f"[*] [{nombre_canal}] Abriendo fuente: {url_fuente}")
@@ -451,45 +451,8 @@ def procesar_y_categorizar(contenido):
     return lista
 
 
-def procesar_y_forzar_categoria(contenido, categoria):
-    """Auxiliar para asignar una categoría fija a todos los canales de una lista externa"""
-    lista = []
-    lineas = contenido.splitlines()
-    i = 0
-    while i < len(lineas):
-        linea = lineas[i].strip()
-        if linea.startswith("#EXTINF:"):
-            info = linea
-            url_canal, extras = "", []
-            j = i + 1
-            while j < len(lineas) and lineas[j].startswith("#"):
-                if not lineas[j].startswith("#EXTM3U"):
-                    extras.append(lineas[j].strip())
-                j += 1
-            if j < len(lineas):
-                url_canal = lineas[j].strip()
-
-            if 'group-title="' in info:
-                ini = info.find('group-title="') + 13
-                fin = info.find('"', ini)
-                nueva = info[:ini] + categoria + info[fin:]
-            else:
-                nueva = info.replace("#EXTINF:-1", f'#EXTINF:-1 group-title="{categoria}"')
-
-            m = re.search(r',(.+)$', info)
-            nombre = m.group(1).strip() if m else "Canal Desconocido"
-
-            bloque = [nueva] + extras
-            if url_canal:
-                bloque.append(url_canal)
-            lista.append((nombre, "\n".join(bloque) + "\n\n"))
-            i = j
-        i += 1
-    return lista
-
-
 def unificar_todo():
-    print("\n--- FASE 2: Unificando, Categorizando por URLs Externas y Ordenando A-Z ---")
+    print("\n--- FASE 2: Unificando, Categorizando y Ordenando A-Z ---")
     ruta_final = os.path.join(CARPETA_LOCAL, ARCHIVO_FINAL_UNIFICADO)
     canales_totales = []
 
@@ -500,15 +463,12 @@ def unificar_todo():
             with open(ruta_temp, 'r', encoding='utf-8') as f:
                 canales_totales.extend(procesar_y_categorizar(f.read()))
 
-        for idx, url in enumerate(URLS_M3U_EXTERNAS, start=1):
-            print(f"🌐 Descargando y categorizando externo: {url}")
+        for url in URLS_M3U_EXTERNAS:
+            print(f"🌐 Descargando externo: {url}")
             try:
                 r = requests.get(url, timeout=10)
                 if r.status_code == 200:
-                    parsed_url = urlparse(url)
-                    nombre_categoria = f"LISTA {idx} - {parsed_url.netloc.upper()}"
-                    canales_externos = procesar_y_forzar_categoria(r.text, nombre_categoria)
-                    canales_totales.extend(canales_externos)
+                    canales_totales.extend(procesar_y_categorizar(r.text))
             except Exception as e:
                 print(f"⚠️ Error en URL {url}: {e}")
 
