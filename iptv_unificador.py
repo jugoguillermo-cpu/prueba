@@ -451,8 +451,45 @@ def procesar_y_categorizar(contenido):
     return lista
 
 
+def procesar_y_forzar_categoria(contenido, categoria):
+    """Auxiliar para asignar una categoría fija a todos los canales de una lista externa"""
+    lista = []
+    lineas = contenido.splitlines()
+    i = 0
+    while i < len(lineas):
+        linea = lineas[i].strip()
+        if linea.startswith("#EXTINF:"):
+            info = linea
+            url_canal, extras = "", []
+            j = i + 1
+            while j < len(lineas) and lineas[j].startswith("#"):
+                if not lineas[j].startswith("#EXTM3U"):
+                    extras.append(lineas[j].strip())
+                j += 1
+            if j < len(lineas):
+                url_canal = lineas[j].strip()
+
+            if 'group-title="' in info:
+                ini = info.find('group-title="') + 13
+                fin = info.find('"', ini)
+                nueva = info[:ini] + categoria + info[fin:]
+            else:
+                nueva = info.replace("#EXTINF:-1", f'#EXTINF:-1 group-title="{categoria}"')
+
+            m = re.search(r',(.+)$', info)
+            nombre = m.group(1).strip() if m else "Canal Desconocido"
+
+            bloque = [nueva] + extras
+            if url_canal:
+                bloque.append(url_canal)
+            lista.append((nombre, "\n".join(bloque) + "\n\n"))
+            i = j
+        i += 1
+    return lista
+
+
 def unificar_todo():
-    print("\n--- FASE 2: Unificando, Categorizando y Ordenando A-Z ---")
+    print("\n--- FASE 2: Unificando, Categorizando por URLs Externas y Ordenando A-Z ---")
     ruta_final = os.path.join(CARPETA_LOCAL, ARCHIVO_FINAL_UNIFICADO)
     canales_totales = []
 
@@ -463,42 +500,24 @@ def unificar_todo():
             with open(ruta_temp, 'r', encoding='utf-8') as f:
                 canales_totales.extend(procesar_y_categorizar(f.read()))
 
-        for url in URLS_M3U_EXTERNAS:
-            print(f"🌐 Descargando externo: {url}")
+        for idx, url in enumerate(URLS_M3U_EXTERNAS, start=1):
+            print(f"🌐 Descargando y categorizando externo: {url}")
             try:
                 r = requests.get(url, timeout=10)
                 if r.status_code == 200:
-                    canales_totales.extend(procesar_y_categorizar(r.text))
+                    parsed_url = urlparse(url)
+                    nombre_categoria = f"LISTA {idx} - {parsed_url.netloc.upper()}"
+                    canales_externos = procesar_y_forzar_categoria(r.text, nombre_categoria)
+                    canales_totales.extend(canales_externos)
             except Exception as e:
                 print(f"⚠️ Error en URL {url}: {e}")
 
         print("🔤 Ordenando canales alfabéticamente (A-Z)...")
         canales_totales.sort(key=lambda x: x[0].upper())
 
-        print("🗂️ Asignando categorías en bloques de 3 links...")
-        canales_procesados = []
-        for idx, (nombre, bloque_original) in enumerate(canales_totales):
-            # Asigna una categoría diferente cada 3 canales/links (Ej: CATEGORIA 1, CATEGORIA 2, etc.)
-            numero_grupo = (idx // 3) + 1
-            cat = f"CATEGORIA {numero_grupo}"
-
-            lineas_bloque = bloque_original.splitlines()
-            if lineas_bloque and lineas_bloque[0].startswith("#EXTINF:"):
-                info = lineas_bloque[0]
-                if 'group-title="' in info:
-                    ini = info.find('group-title="') + 13
-                    fin = info.find('"', ini)
-                    info_nueva = info[:ini] + cat + info[fin:]
-                else:
-                    info_nueva = info.replace("#EXTINF:-1", f'#EXTINF:-1 group-title="{cat}"')
-                lineas_bloque[0] = info_nueva
-
-            bloque_actualizado = "\n".join(lineas_bloque) + "\n\n"
-            canales_procesados.append((nombre, bloque_actualizado))
-
         with open(ruta_final, 'w', encoding='utf-8') as outfile:
             outfile.write("#EXTM3U\n\n")
-            for _, bloque in canales_procesados:
+            for _, bloque in canales_totales:
                 outfile.write(bloque)
 
         print(f"✅ Unificación completada. Total canales: {len(canales_totales)}")
