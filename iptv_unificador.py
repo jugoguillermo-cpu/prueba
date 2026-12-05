@@ -125,7 +125,7 @@ async def buscar_opciones_canal(page, nombre_canal, url_fuente,
     opciones = {}
     vistos = vistos if vistos is not None else {url_fuente.split("#")[0]}
     enlaces_vistos = set()
-    busquedas = []  # <--- Inicializada aquí para evitar el UnboundLocalError
+    busquedas = []
 
     try:
         print(f"[*] [{nombre_canal}] Abriendo fuente: {url_fuente}")
@@ -475,9 +475,30 @@ def unificar_todo():
         print("🔤 Ordenando canales alfabéticamente (A-Z)...")
         canales_totales.sort(key=lambda x: x[0].upper())
 
+        print("🗂️ Asignando categorías en bloques de 3 links...")
+        canales_procesados = []
+        for idx, (nombre, bloque_original) in enumerate(canales_totales):
+            # Asigna una categoría diferente cada 3 canales/links (Ej: CATEGORIA 1, CATEGORIA 2, etc.)
+            numero_grupo = (idx // 3) + 1
+            cat = f"CATEGORIA {numero_grupo}"
+
+            lineas_bloque = bloque_original.splitlines()
+            if lineas_bloque and lineas_bloque[0].startswith("#EXTINF:"):
+                info = lineas_bloque[0]
+                if 'group-title="' in info:
+                    ini = info.find('group-title="') + 13
+                    fin = info.find('"', ini)
+                    info_nueva = info[:ini] + cat + info[fin:]
+                else:
+                    info_nueva = info.replace("#EXTINF:-1", f'#EXTINF:-1 group-title="{cat}"')
+                lineas_bloque[0] = info_nueva
+
+            bloque_actualizado = "\n".join(lineas_bloque) + "\n\n"
+            canales_procesados.append((nombre, bloque_actualizado))
+
         with open(ruta_final, 'w', encoding='utf-8') as outfile:
             outfile.write("#EXTM3U\n\n")
-            for _, bloque in canales_totales:
+            for _, bloque in canales_procesados:
                 outfile.write(bloque)
 
         print(f"✅ Unificación completada. Total canales: {len(canales_totales)}")
