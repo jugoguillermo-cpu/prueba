@@ -46,7 +46,7 @@ PROFUNDIDAD_BUSQUEDA = 1
 URLS_M3U_EXTERNAS = [
     "https://iptv-org.github.io/iptv/regions/southam.m3u?fbclid=IwdGRjcAUdOZNjbGNrBR05eXBkb2YFZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMzUwNjg1NTMxNzI4AAEe8N84jKI0NhBNdeY1BGjzh_9cCP8VR4R_tJ59KrgjdVaMzJ9DZ642tSPADz8_aem_hNReBY1EZ79qC6NeFVID6g",
     "https://telechancho.github.io/telechancho-iptv/telechancho-infinity.m3u",
-    "https://github.com/JMigue85/IPTV-SV/raw/main/IPTVSV.m3u",
+    "http://45.181.122.46:8090/playlist.m3u8",
     "https://iptv-org.github.io/iptv/countries/ar.m3u",
     "https://www.m3u.cl/lista/AR.m3u",
     "https://radiosargentina.com.ar/TVAR.m3u",
