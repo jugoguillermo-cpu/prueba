@@ -50,6 +50,7 @@ URLS_M3U_EXTERNAS = [
     "https://iptv-org.github.io/iptv/countries/ar.m3u",
     "https://www.m3u.cl/lista/AR.m3u",
     "https://radiosargentina.com.ar/TVAR.m3u",
+    "https://github.com/ARIEL0202/TV-PREMIUM/raw/refs/heads/main/README.md",
 ]
 
 PAISES_OBJETIVO = ["ARGENTINA", "CHILE", "BRASIL", "ECUADOR", "URUGUAY"]
