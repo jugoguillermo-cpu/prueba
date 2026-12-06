@@ -25,17 +25,13 @@ CARPETA_LOCAL = "./listas" if EN_GITHUB_ACTIONS else r"C:/Users/gui/Desktop/mis 
 ARCHIVO_SCRAPER_TEMPORAL = "canales_extraidos.m3u"
 ARCHIVO_FINAL_UNIFICADO = NOMBRE_ARCHIVO_GITHUB
 
-# 🎯 Canales fuente para deportes y cine
-FUENTES_CANALES = {
-    # Deportes
+# Páginas "fuente" -> NOMBRE FIJO del canal
+FUENTES_DEPORTES = {
     "https://tvlibreonline.st/en-vivo/espn-premium/": "ESPN PREMIUM",
     "https://tvlibreonline.st/en-vivo/tyc-sports/": "TYC SPORTS",
     "https://tvlibreonline.st/en-vivo/dsports/": "DSPORTS",
     "https://tvlibreonline.st/en-vivo/fox-sports/": "FOX SPORTS",
     "https://tvlibreonline.st/en-vivo/directv-sports/": "DIRECTV SPORTS",
-    
-    # Cine / Premium
-    "https://tvlibreonline.st/en-vivo/space/": "SPACE",
 }
 
 SELECTOR_BOTONES_OPCIONES = "a.btn-md"
@@ -54,15 +50,10 @@ URLS_M3U_EXTERNAS = [
     "https://iptv-org.github.io/iptv/countries/ar.m3u",
     "https://www.m3u.cl/lista/AR.m3u",
     "https://radiosargentina.com.ar/TVAR.m3u",
-    "https://github.com/ARIEL0202/TV-PREMIUM/raw/refs/heads/main/README.md",
     "https://iptv-org.github.io/iptv/index.m3u",
 ]
 
 PAISES_OBJETIVO = ["ARGENTINA", "CHILE", "BRASIL", "ECUADOR", "URUGUAY"]
-
-# Palabras clave para asignar categorías automáticamente
-PALABRAS_CLAVE_DEPORTES = ["ESPN", "TYC", "SPORTS", "DSPORTS", "FOX", "FUTBOL", "DEPORTE", "GOLF", "TENIS", "PASE", "TNT SPORTS"]
-PALABRAS_CLAVE_CINE = ["SPACE", "CINEMA", "MOVIE", "FILM", "HBO", "TNT", "CINEMAX", "PARAMOUNT", "UNIVERSAL", "STUDIO", "CINE"]
 
 STREAM_REGEX = re.compile(r'\.(m3u8|mpd)(\?.*)?$', re.IGNORECASE)
 
@@ -135,7 +126,7 @@ async def buscar_opciones_canal(page, nombre_canal, url_fuente,
     opciones = {}
     vistos = vistos if vistos is not None else {url_fuente.split("#")[0]}
     enlaces_vistos = set()
-    busquedas = []
+    busquedas = []  # <--- Inicializada aquí para evitar el UnboundLocalError
 
     try:
         print(f"[*] [{nombre_canal}] Abriendo fuente: {url_fuente}")
@@ -153,7 +144,8 @@ async def buscar_opciones_canal(page, nombre_canal, url_fuente,
 
         busquedas = await recolectar_busquedas(page, url_fuente, vistos) if profundidad > 0 else []
         if busquedas:
-            print(f"[*] [{nombre_canal}] {len(busquedas)} link(s) de búsqueda encontrados.")
+            print(f"[*] [{nombre_canal}] {len(busquedas)} link(s) de búsqueda: "
+                  f"{[b['nombre'] for b in busquedas]}")
 
         for i in range(cantidad_opciones):
             nombre = nombre_opcion(textos[i] if i < len(textos) else "", i + 1)
@@ -334,8 +326,8 @@ def cargar_m3u_existente(ruta_archivo):
     return canales_viejos
 
 
-async def escanear_canales(diccionario_canales, ruta_archivo_salida):
-    print(f"--- FASE 1: Escaneando {len(diccionario_canales)} canales ---")
+async def escanear_canales_deportes(diccionario_canales, ruta_archivo_salida):
+    print(f"--- FASE 1: Escaneando {len(diccionario_canales)} canales de deportes ---")
     canales_finales = cargar_m3u_existente(ruta_archivo_salida)
     nuevos_resultados = {}
     vistos_streams = set()
@@ -431,45 +423,30 @@ def procesar_y_categorizar(contenido):
             if j < len(lineas):
                 url_canal = lineas[j].strip()
 
-            # Extraer el nombre real del canal después de la coma
-            m = re.search(r',(.+)$', info)
-            nombre_canal = m.group(1).strip() if m else "Canal Desconocido"
-            
-            txt = normalizar_texto(f"{nombre_canal} {info} {url_canal}")
-            
-            # 🎯 LÓGICA DE CATEGORIZACIÓN CON PRIORIDAD
-            cat = "VARIOS"
-            
-            # 1. Verificar Deportes
-            if any(dep in txt for dep in PALABRAS_CLAVE_DEPORTES):
-                cat = "DEPORTES"
-            # 2. Verificar Cine Premium
-            elif any(cine in txt for cine in PALABRAS_CLAVE_CINE):
-                cat = "CINE PREMIUM"
-            # 3. Verificar Mar del Plata
-            elif "MAR DEL PLATA" in txt or "MARDELPLATA" in txt:
+            txt = normalizar_texto(f"{info} {url_canal}")
+            if "MAR DEL PLATA" in txt or "MARDELPLATA" in txt:
                 cat = "MAR DEL PLATA"
             else:
-                # 4. Verificar Países
+                cat = "VARIOS"
                 for pais in PAISES_OBJETIVO:
-                    if pais.upper() in txt:
+                    if pais.upper() in info.upper():
                         cat = pais
                         break
 
-            # Actualizar o insertar el group-title en la línea EXTINF
             if 'group-title="' in info:
                 ini = info.find('group-title="') + 13
                 fin = info.find('"', ini)
                 nueva = info[:ini] + cat + info[fin:]
             else:
                 nueva = info.replace("#EXTINF:-1", f'#EXTINF:-1 group-title="{cat}"')
-                if '#EXTINF:-1' not in nueva:
-                    nueva = re.sub(r'#EXTINF:[-\d]+', f'#EXTINF:-1 group-title="{cat}"', info)
+
+            m = re.search(r',(.+)$', info)
+            nombre = m.group(1).strip() if m else "Canal Desconocido"
 
             bloque = [nueva] + extras
             if url_canal:
                 bloque.append(url_canal)
-            lista.append((nombre_canal, "\n".join(bloque) + "\n\n"))
+            lista.append((nombre, "\n".join(bloque) + "\n\n"))
             i = j
         i += 1
     return lista
@@ -483,7 +460,7 @@ def unificar_todo():
     try:
         ruta_temp = os.path.join(CARPETA_LOCAL, ARCHIVO_SCRAPER_TEMPORAL)
         if os.path.exists(ruta_temp):
-            print("📦 Procesando canales extraídos...")
+            print("📦 Procesando canales de deportes...")
             with open(ruta_temp, 'r', encoding='utf-8') as f:
                 canales_totales.extend(procesar_y_categorizar(f.read()))
 
@@ -557,10 +534,10 @@ async def main():
     if not os.path.exists(CARPETA_LOCAL):
         os.makedirs(CARPETA_LOCAL)
 
-    canales_a_escanear = await buscar_todas_las_opciones(FUENTES_CANALES)
+    canales_a_escanear = await buscar_todas_las_opciones(FUENTES_DEPORTES)
 
     ruta_temp = os.path.join(CARPETA_LOCAL, ARCHIVO_SCRAPER_TEMPORAL)
-    await escanear_canales(canales_a_escanear, ruta_temp)
+    await escanear_canales_deportes(canales_a_escanear, ruta_temp)
 
     if unificar_todo():
         ruta_final = os.path.join(CARPETA_LOCAL, ARCHIVO_FINAL_UNIFICADO)
