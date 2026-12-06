@@ -25,13 +25,18 @@ CARPETA_LOCAL = "./listas" if EN_GITHUB_ACTIONS else r"C:/Users/gui/Desktop/mis 
 ARCHIVO_SCRAPER_TEMPORAL = "canales_extraidos.m3u"
 ARCHIVO_FINAL_UNIFICADO = NOMBRE_ARCHIVO_GITHUB
 
-# Páginas "fuente" -> NOMBRE FIJO del canal
-FUENTES_DEPORTES = {
+# 🎯 AGREGADO: Fuentes separadas o unificadas por categorías
+# Aquí puedes agregar todos los canales que quieras buscar (ej: ESPN, SPACE, etc.)
+FUENTES_CANALES = {
+    # Deportes
     "https://tvlibreonline.st/en-vivo/espn-premium/": "ESPN PREMIUM",
     "https://tvlibreonline.st/en-vivo/tyc-sports/": "TYC SPORTS",
     "https://tvlibreonline.st/en-vivo/dsports/": "DSPORTS",
     "https://tvlibreonline.st/en-vivo/fox-sports/": "FOX SPORTS",
     "https://tvlibreonline.st/en-vivo/directv-sports/": "DIRECTV SPORTS",
+    
+    # Cine / Premium (Puedes añadir más URLs aquí)
+    "https://tvlibreonline.st/en-vivo/space/": "SPACE",
 }
 
 SELECTOR_BOTONES_OPCIONES = "a.btn-md"
@@ -55,6 +60,10 @@ URLS_M3U_EXTERNAS = [
 ]
 
 PAISES_OBJETIVO = ["ARGENTINA", "CHILE", "BRASIL", "ECUADOR", "URUGUAY"]
+
+# 🎯 Palabras clave para asignar categorías automáticamente
+PALABRAS_CLAVE_DEPORTES = ["ESPN", "TYC", "SPORTS", "DSPORTS", "FOX", "FUTBOL", "DEPORTE", "GOLF", "TENIS", "PASE"]
+PALABRAS_CLAVE_CINE = ["SPACE", "CINEMA", "MOVIE", "FILM", "HBO", "TNT", "CINEMAX", "PARAMOUNT", "UNIVERSAL", "STUDIO", "CINE"]
 
 STREAM_REGEX = re.compile(r'\.(m3u8|mpd)(\?.*)?$', re.IGNORECASE)
 
@@ -127,7 +136,7 @@ async def buscar_opciones_canal(page, nombre_canal, url_fuente,
     opciones = {}
     vistos = vistos if vistos is not None else {url_fuente.split("#")[0]}
     enlaces_vistos = set()
-    busquedas = []  # <--- Inicializada aquí para evitar el UnboundLocalError
+    busquedas = []
 
     try:
         print(f"[*] [{nombre_canal}] Abriendo fuente: {url_fuente}")
@@ -144,14 +153,9 @@ async def buscar_opciones_canal(page, nombre_canal, url_fuente,
         print(f"[*] [{nombre_canal}] Se encontraron {cantidad_opciones} opciones en la fuente.")
 
         busquedas = await recolectar_busquedas(page, url_fuente, vistos) if profundidad > 0 else []
-        if busquedas:
-            print(f"[*] [{nombre_canal}] {len(busquedas)} link(s) de búsqueda: "
-                  f"{[b['nombre'] for b in busquedas]}")
-
         for i in range(cantidad_opciones):
             nombre = nombre_opcion(textos[i] if i < len(textos) else "", i + 1)
             if PAT_PC.search(nombre):
-                print(f"[-] [{nombre_canal}] {nombre}: la salteo (requiere extensión)")
                 continue
 
             botones_actuales = await page.locator(SELECTOR_BOTONES_OPCIONES).all()
@@ -160,10 +164,8 @@ async def buscar_opciones_canal(page, nombre_canal, url_fuente,
             boton = botones_actuales[i]
 
             try:
-                print(f"[*] [{nombre_canal}] Cliqueando {nombre}...")
                 await boton.evaluate("el => el.click()")
-            except Exception as e:
-                print(f"[!] [{nombre_canal}] No se pudo cliquear {nombre}: {e}")
+            except Exception:
                 continue
 
             await asyncio.sleep(ESPERA_TRAS_CLICK_SEGUNDOS)
@@ -173,7 +175,6 @@ async def buscar_opciones_canal(page, nombre_canal, url_fuente,
                 if src not in enlaces_vistos:
                     enlaces_vistos.add(src)
                     opciones[f"{nombre_canal} {nombre}"] = src
-                    print(f"[+] [{nombre_canal}] Enlace encontrado: {src}")
                 await page.goto(url_fuente, wait_until="load", timeout=30000)
                 await asyncio.sleep(1)
                 continue
@@ -184,18 +185,15 @@ async def buscar_opciones_canal(page, nombre_canal, url_fuente,
                 if src and src not in enlaces_vistos and "chatbro" not in src:
                     enlaces_vistos.add(src)
                     opciones[f"{nombre_canal} {nombre}"] = src
-                    print(f"[+] [{nombre_canal}] Enlace encontrado: {src}")
 
     except Exception as e:
-        print(f"[!] [{nombre_canal}] Error buscando opciones en la fuente: {e}")
+        print(f"[!] [{nombre_canal}] Error buscando opciones: {e}")
 
     for b in busquedas:
-        print(f"[*] [{nombre_canal}] -> entrando a {b['nombre']}: {b['href']}")
         try:
             sub = await buscar_opciones_canal(page, nombre_canal, b["href"],
                                               profundidad - 1, vistos)
-        except Exception as e:
-            print(f"[!] [{nombre_canal}] {b['nombre']}: {e}")
+        except Exception:
             continue
         for sub_nombre, src in sub.items():
             etiqueta = sub_nombre.replace(f"{nombre_canal} ",
@@ -242,7 +240,6 @@ async def buscar_todas_las_opciones(fuentes):
         await context.close()
         await browser.close()
 
-    print(f"[***] FASE 0 completa: {len(todas_opciones)} links de opciones encontrados. [***]")
     return todas_opciones
 
 
@@ -251,13 +248,11 @@ async def buscar_todas_las_opciones(fuentes):
 # ==========================================
 
 async def intentar_autoclick_play(page, nombre_canal):
-    print(f"[*] [{nombre_canal}] Ejecutando secuencia de auto-play...")
     for intento in range(1, 3):
         for selector in SELECTORES_PLAY:
             try:
                 elemento = page.locator(selector).first
                 if await elemento.is_visible(timeout=1000):
-                    print(f"[>] [{nombre_canal}] [Intento {intento}] Botón detectado ({selector}). Clic.")
                     await elemento.click(timeout=2000)
                     await asyncio.sleep(1.5)
                     break
@@ -304,7 +299,6 @@ def cargar_m3u_existente(ruta_archivo):
     if not os.path.exists(ruta_archivo):
         return canales_viejos
 
-    print(f"[*] Cargando lista existente desde {ruta_archivo} para preservar canales...")
     with open(ruta_archivo, "r", encoding="utf-8") as f:
         lineas = f.readlines()
 
@@ -327,8 +321,8 @@ def cargar_m3u_existente(ruta_archivo):
     return canales_viejos
 
 
-async def escanear_canales_deportes(diccionario_canales, ruta_archivo_salida):
-    print(f"--- FASE 1: Escaneando {len(diccionario_canales)} canales de deportes ---")
+async def escanear_canales(diccionario_canales, ruta_archivo_salida):
+    print(f"--- FASE 1: Escaneando {len(diccionario_canales)} canales ---")
     canales_finales = cargar_m3u_existente(ruta_archivo_salida)
     nuevos_resultados = {}
     vistos_streams = set()
@@ -344,11 +338,7 @@ async def escanear_canales_deportes(diccionario_canales, ruta_archivo_salida):
         context = await browser.new_context(user_agent=UA_NAV)
 
         for nombre, url_objetivo in diccionario_canales.items():
-            print("\n" + "=" * 60)
-            print(f"[*] ESCANEANDO: {nombre}")
-            print(f"[*] Origen: {url_objetivo}")
-            print("=" * 60 + "\n")
-
+            print(f"\n[*] ESCANEANDO: {nombre} -> {url_objetivo}")
             page = await context.new_page()
             ev = asyncio.Event()
 
@@ -366,18 +356,9 @@ async def escanear_canales_deportes(diccionario_canales, ruta_archivo_salida):
                     espera += 1
 
                 if ev.is_set():
-                    print(f"[+] Éxito con {nombre}. Enlace actualizado.")
                     canales_finales[nombre] = nuevos_resultados[nombre]
-                    await asyncio.sleep(1)
-                else:
-                    print(f"[!] No se capturó flujo nuevo para '{nombre}'.")
-                    if nombre in canales_finales:
-                        print(f"[->] RESPALDO: se conserva el stream anterior.")
-
             except Exception as e:
                 print(f"[!] Error en canal {nombre}: {e}")
-                if nombre in canales_finales:
-                    print(f"[->] RESPALDO por error: conservando versión anterior.")
             finally:
                 await page.close()
 
@@ -389,9 +370,6 @@ async def escanear_canales_deportes(diccionario_canales, ruta_archivo_salida):
             f.write("#EXTM3U\n")
             for bloque in canales_finales.values():
                 f.write(bloque)
-        print(f"\n[***] M3U ACTUALIZADO: {ruta_archivo_salida} (Total: {len(canales_finales)}) [***]")
-    else:
-        print("\n[!] No hay canales disponibles para escribir.")
 
 
 # ==========================================
@@ -425,14 +403,27 @@ def procesar_y_categorizar(contenido):
                 url_canal = lineas[j].strip()
 
             txt = normalizar_texto(f"{info} {url_canal}")
+            
+            # 🎯 LÓGICA DE CATEGORIZACIÓN MEJORADA
+            cat = "VARIOS"
             if "MAR DEL PLATA" in txt or "MARDELPLATA" in txt:
                 cat = "MAR DEL PLATA"
             else:
-                cat = "VARIOS"
-                for pais in PAISES_OBJETIVO:
-                    if pais.upper() in info.upper():
-                        cat = pais
-                        break
+                # Comprobar si pertenece a Deportes
+                es_deporte = any(dep in txt for dep in PALABRAS_CLAVE_DEPORTES)
+                # Comprobar si pertenece a Cine Premium
+                es_cine = any(cine in txt for cine in PALABRAS_CLAVE_CINE)
+
+                if es_deporte:
+                    cat = "DEPORTES"
+                elif es_cine:
+                    cat = "CINE PREMIUM"
+                else:
+                    # Buscar por países estándar si no cae en deportes ni cine
+                    for pais in PAISES_OBJETIVO:
+                        if pais.upper() in info.upper():
+                            cat = pais
+                            break
 
             if 'group-title="' in info:
                 ini = info.find('group-title="') + 13
@@ -461,7 +452,7 @@ def unificar_todo():
     try:
         ruta_temp = os.path.join(CARPETA_LOCAL, ARCHIVO_SCRAPER_TEMPORAL)
         if os.path.exists(ruta_temp):
-            print("📦 Procesando canales de deportes...")
+            print("📦 Procesando canales extraídos...")
             with open(ruta_temp, 'r', encoding='utf-8') as f:
                 canales_totales.extend(procesar_y_categorizar(f.read()))
 
@@ -501,11 +492,7 @@ def subir_a_github(archivo_local_path, repo_nombre_completo, token, ruta_en_repo
             return
 
         g = Github(auth=Auth.Token(token))
-        try:
-            repo = g.get_repo(repo_nombre_completo)
-        except GithubException as e:
-            print(f"❌ Error GitHub: no se pudo acceder al repo (status {e.status}): {e.data}")
-            return
+        repo = g.get_repo(repo_nombre_completo)
 
         with open(archivo_local_path, 'r', encoding='utf-8') as f:
             contenido_nuevo = f.read()
@@ -515,16 +502,12 @@ def subir_a_github(archivo_local_path, repo_nombre_completo, token, ruta_en_repo
             if contents.decoded_content.decode('utf-8') != contenido_nuevo:
                 repo.update_file(contents.path, "Update IPTV List", contenido_nuevo, contents.sha)
                 print("🚀 GitHub actualizado con éxito.")
-            else:
-                print("ℹ️ El contenido es idéntico, no se requiere subida.")
         except GithubException as e:
             if e.status == 404:
                 repo.create_file(ruta_en_repo, "Initial IPTV List", contenido_nuevo)
                 print("🚀 Archivo creado en GitHub por primera vez.")
-            else:
-                print(f"❌ Error GitHub al leer/crear (status {e.status}): {e.data}")
     except Exception as e:
-        print(f"❌ Error GitHub inesperado: {type(e).__name__}: {e}")
+        print(f"❌ Error GitHub: {e}")
 
 
 # ==========================================
@@ -535,10 +518,10 @@ async def main():
     if not os.path.exists(CARPETA_LOCAL):
         os.makedirs(CARPETA_LOCAL)
 
-    canales_a_escanear = await buscar_todas_las_opciones(FUENTES_DEPORTES)
+    canales_a_escanear = await buscar_todas_las_opciones(FUENTES_CANALES)
 
     ruta_temp = os.path.join(CARPETA_LOCAL, ARCHIVO_SCRAPER_TEMPORAL)
-    await escanear_canales_deportes(canales_a_escanear, ruta_temp)
+    await escanear_canales(canales_a_escanear, ruta_temp)
 
     if unificar_todo():
         ruta_final = os.path.join(CARPETA_LOCAL, ARCHIVO_FINAL_UNIFICADO)
