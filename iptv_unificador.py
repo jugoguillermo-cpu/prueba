@@ -1,6 +1,7 @@
 import asyncio
 import re
 import os
+import hashlib
 import requests
 import nest_asyncio
 from urllib.parse import urlparse
@@ -126,7 +127,7 @@ async def buscar_opciones_canal(page, nombre_canal, url_fuente,
     opciones = {}
     vistos = vistos if vistos is not None else {url_fuente.split("#")[0]}
     enlaces_vistos = set()
-    busquedas = []  # <--- Inicializada aquí para evitar el UnboundLocalError
+    busquedas = []  # Inicializada acá para evitar el UnboundLocalError
 
     try:
         print(f"[*] [{nombre_canal}] Abriendo fuente: {url_fuente}")
@@ -476,7 +477,8 @@ def unificar_todo():
         print("🔤 Ordenando canales alfabéticamente (A-Z)...")
         canales_totales.sort(key=lambda x: x[0].upper())
 
-        with open(ruta_final, 'w', encoding='utf-8') as outfile:
+        # newline="\n" -> evita que Windows meta \r\n y cambie el hash/peso
+        with open(ruta_final, 'w', encoding='utf-8', newline="\n") as outfile:
             outfile.write("#EXTM3U\n\n")
             for _, bloque in canales_totales:
                 outfile.write(bloque)
@@ -492,6 +494,11 @@ def unificar_todo():
 # 5. FASE 3: SUBIR A GITHUB
 # ==========================================
 
+def sha_git_blob(data: bytes) -> str:
+    """SHA que usa Git para un blob: sha1('blob <tamaño>\\0' + contenido)."""
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+
+
 def subir_a_github(archivo_local_path, repo_nombre_completo, token, ruta_en_repo):
     print("\n--- FASE 3: Subiendo a GitHub ---")
     try:
@@ -506,19 +513,29 @@ def subir_a_github(archivo_local_path, repo_nombre_completo, token, ruta_en_repo
             print(f"❌ Error GitHub: no se pudo acceder al repo (status {e.status}): {e.data}")
             return
 
-        with open(archivo_local_path, 'r', encoding='utf-8') as f:
-            contenido_nuevo = f.read()
+        # Leemos en binario para que el hash sea exacto sobre lo que se sube
+        with open(archivo_local_path, 'rb') as f:
+            datos_nuevos = f.read()
+        sha_local = sha_git_blob(datos_nuevos)
+        print(f"[*] Tamaño del archivo: {len(datos_nuevos) / 1024 / 1024:.2f} MB")
 
         try:
             contents = repo.get_contents(ruta_en_repo)
-            if contents.decoded_content.decode('utf-8') != contenido_nuevo:
-                repo.update_file(contents.path, "Update IPTV List", contenido_nuevo, contents.sha)
-                print("🚀 GitHub actualizado con éxito.")
-            else:
+            # OJO: no usamos contents.decoded_content (falla con archivos > 1 MB)
+            if contents.sha == sha_local:
                 print("ℹ️ El contenido es idéntico, no se requiere subida.")
+            else:
+                repo.update_file(
+                    contents.path,
+                    "Update IPTV List",
+                    datos_nuevos.decode('utf-8'),
+                    contents.sha,
+                )
+                print("🚀 GitHub actualizado con éxito.")
         except GithubException as e:
             if e.status == 404:
-                repo.create_file(ruta_en_repo, "Initial IPTV List", contenido_nuevo)
+                repo.create_file(ruta_en_repo, "Initial IPTV List",
+                                 datos_nuevos.decode('utf-8'))
                 print("🚀 Archivo creado en GitHub por primera vez.")
             else:
                 print(f"❌ Error GitHub al leer/crear (status {e.status}): {e.data}")
