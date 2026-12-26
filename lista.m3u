@@ -5683,9 +5683,6 @@ http://200.50.155.180:8010/play/BOLIVISIONHD/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/U98Z5zn.png" group-title="VARIOS", Bolivisión LPZ (La Paz)
 http://190.181.61.93:8000/play/a00j/index.m3u8
 
-#EXTINF:-1 tvg-logo="" group-title="VARIOS",Bolliwood TV HD
-http://177.93.43.241:4567/play/bollywood
-
 #EXTINF:-1 tvg-id="Bollygold.in@HD" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IN4000600Q_20260805T003941SQUARE.png" group-title="VARIOS",Bollygold (1080p)
 https://jmp2.uk/stvp-IN4000600Q
 
@@ -10504,7 +10501,7 @@ https://streaming.onnethn.com/CINEMAX/playlist.m3u8
 http://200.59.191.177:8000/play/a0pk/index.m3u8?hls
 
 #EXTINF:-1 tvg-id="Cinemax.sv" group-title="VARIOS" tvg-logo="https://i.imgur.com/cZWoJWD.png",Cinemax SD [Opc.2]
-http://181.119.64.254:45000/play/a022/index.m3u8
+http://190.61.43.120:45000/play/a07b/index.m3u8
 
 #EXTINF:-1 tvg-id="Cinemax.sv" group-title="VARIOS" tvg-logo="https://i.imgur.com/cZWoJWD.png",Cinemax SD [Opc.3]
 http://190.108.83.69:8000/play/a06s/index.m3u8
@@ -16070,10 +16067,10 @@ http://181.78.21.171:8000/play/a09b/index.m3u8
 http://38.3.176.165:15002/play/a039/index.m3u8
 
 #EXTINF:-1 tvg-logo="https://www.fmh.la/img/logo_farwest.png" group-title="VARIOS",FMH FarWest
-http://201.186.41.99:8001/play/a06l/index.m3u8
+http://147.75.122.125:8000/play/a033/index.m3u8
 
 #EXTINF:-1 tvg-logo="https://www.fmh.la/img/logo_flashback.png" group-title="VARIOS",FMH FlashBack
-http://201.186.41.99:8001/play/a06m/index.m3u8
+http://86.87.15.10:8006/play/a032/index.m3u8
 
 #EXTINF:-1 tvg-logo="https://go.wintv.pe/cache/logos256/FMH_KIDS.png" group-title="VARIOS",FMH Kids
 http://38.3.176.165:15002/play/a03b/index.m3u8
@@ -18645,6 +18642,9 @@ https://bozztv.com/hwotta/playlist/playlist.m3u8
 
 #EXTINF:-1 tvg-id="Hollywood.ru@SD" tvg-logo="https://i.imgur.com/1j7cT2I.png" group-title="VARIOS",Hollywood (1080p)
 http://31.148.48.15/MGM_HD/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/HWD_logo.svg/960px-HWD_logo.svg.png" group-title="VARIOS",Hollywood TV HD PT
+http://144.64.90.239:8003/play/a00q/index.m3u8
 
 #EXTINF:-1 tvg-id="HollywoodUkraine.ua@SD" tvg-logo="https://i.imgur.com/eVqPfRk.png" group-title="VARIOS",Hollywood Ukraine (576p)
 http://dtv.vol.net.ua/Hollywood-HD/index.m3u8
@@ -30448,7 +30448,7 @@ http://edge02.cdn.omxx.net/live/ar/ae/osn/showcase/index.m3u8
 #EXTINF:-1 tvg-id="OSNShowcaseClassics.ae@SD" tvg-logo="https://www.ooredoo.qa/web/wp-content/uploads/2025/01/OSNtv-Showcase-classic-494-wob.png" group-title="VARIOS",OSN Showcase Classics (1080p)
 http://edge02.cdn.omxx.net/live/ar/ae/osn/showcase_classics/index.m3u8
 
-#EXTINF:-1 tvg-logo="" group-title="VARIOS",OSN TV Movies Holliwood HD
+#EXTINF:-1 tvg-logo="https://i.imgur.com/ygywH3O.png" group-title="VARIOS",OSN TV Movies Hollywood HD
 http://109.127.93.226:50107/play/a019
 
 #EXTINF:-1 tvg-id="OSNYahala.ae@SD" tvg-logo="https://i.imgur.com/FHyYEDC.png" group-title="VARIOS",OSN Yahala (1080p)
