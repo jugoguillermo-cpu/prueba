@@ -2404,6 +2404,9 @@ https://amc-amcespanol-1-us.vizio.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="AMCEurope.uk@Poland" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/AMC_logo_2019.svg/960px-AMC_logo_2019.svg.png" group-title="VARIOS",AMC Europe Poland (720p)
 http://edge02.cdn.omxx.net/live/pl/pl/unit/amc_hd/index.m3u8
 
+#EXTINF:-1 tvg-id="AMCEurope.uk@Romania" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/AMC_logo_2019.svg/960px-AMC_logo_2019.svg.png" group-title="VARIOS",AMC Europe Romania (576i)
+https://rundle.tv/proxy5.php?src=https://cdn.sharkan.shop/amece/usergenrx3oq1ervvkr.m3u8
+
 #EXTINF:-1 tvg-id="AMCEurope.uk@Spain" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/AMC_logo_2019.svg/960px-AMC_logo_2019.svg.png" group-title="VARIOS",AMC Europe Spain (1080p)
 http://edge02.cdn.omxx.net/live/en/us/unit/amc_hd/index.m3u8
 
@@ -2654,6 +2657,11 @@ http://play.kankanlive.com/live/1711956137852982.m3u8
 
 #EXTINF:-1 tvg-id="AndorraTV.ad@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/3/32/Logo_Andorra_Televisi%C3%B3.png" group-title="VARIOS",Andorra TV (1080p)
 https://livesg1.rtva.hiway.media/11a6d6f4-ee13-47c7-9c27-7313cf5424e2/manifest.m3u8
+
+#EXTINF:-1 tvg-id="SWRFernsehenRheinlandPfalz.de@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/SWR_Logo_2023.svg/960px-SWR_Logo_2023.svg.png" http-referrer="mcdn.swr.de" http-user-agent="Mozilla/5.0 (Linux, Android 17; SM-S936B Build/CP2A.260605.016; wy) AppleWebkit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/161.0.8219.7 Mobile Safari/537.36" group-title="VARIOS",SWR Fernsehen Rheinland-Pfalz HD (576p) [Geo-blocked]
+#EXTVLCOPT:http-referrer=mcdn.swr.de
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux, Android 17; SM-S936B Build/CP2A.260605.016; wy) AppleWebkit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/161.0.8219.7 Mobile Safari/537.36
+https://mcdn.swr.de/swr/swrrpd/master540p-1600.m3u8
 
 #EXTINF:-1 tvg-id="Andromeda.us@Italy" tvg-logo="https://i.imgur.com/6ot2lmd.png" group-title="VARIOS",Andromeda Italy (720p)
 https://jmp2.uk/plu-60802d37ee238e0007c94e64.m3u8
@@ -4309,6 +4317,9 @@ http://168.196.127.137:6001/play/a06j/index.m3u8
 #EXTINF:-1 tvg-id="BabyFirst.us@Spanish" tvg-logo="https://i.imgur.com/WxLHBwu.png" group-title="VARIOS",BabyFirst Spanish (1080p)
 http://168.196.127.137:6001/play/a06j/index.m3u8
 
+#EXTINF:-1 tvg-id="BabyTV.uk@UK" tvg-logo="https://i.imgur.com/4BDJ5FT.png" group-title="VARIOS",BabyTV (576p)
+http://85.237.89.70:9590/uk-s/Baby-TV/index.m3u8
+
 #EXTINF:-1 tvg-id="BabyTV.uk@LatinAmerica" tvg-logo="https://i.imgur.com/4BDJ5FT.png" group-title="VARIOS",BabyTV Latin America (1080p)
 http://38.44.109.41:8003/play/a0eh
 
@@ -4395,6 +4406,9 @@ https://stream.utrk.kg/tv/balastan/playlist.m3u8
 
 #EXTINF:-1 tvg-id="BalatonTV.hu@SD" tvg-logo="https://balatontelevizio.hu/wp-content/uploads/2020/05/balaton_tv_logo.png" group-title="VARIOS",Balaton TV (432p)
 https://stream.iptvservice.eu/hls/balatontv.m3u8
+
+#EXTINF:-1 tvg-id="BalcanMusicTV.ro@HD" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/d/d4/Balcan_Music_TV.svg/revision/latest?cb=20220815201215" group-title="VARIOS",Balcan Music TV (576i)
+https://rundle.tv/proxy5.php?src=https://cdn.doloresmanga.xyz/balkmus/usergenko4x0g.m3u8
 
 #EXTINF:-1 tvg-id="BalchiTV.aw@SD" tvg-logo="https://i.imgur.com/XlCaZvF.png" group-title="VARIOS",Balchi TV (1080p)
 https://rtmpcontrol.com:1936/balchitv-1/ngrp:balchitv-1_all/playlist.m3u8
@@ -4578,6 +4592,9 @@ http://88.212.7.14/live/test_bbc_eartch_hevc/playlist.m3u8
 
 #EXTINF:-1 tvg-id="BBCEarth.uk@MiddleEast" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/7e/BBC_Earth_2023.svg" group-title="VARIOS",BBC Earth Middle East (720p)
 http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_bbc_earth_hd/index.m3u8
+
+#EXTINF:-1 tvg-id="BBCEarth.uk@Romania" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/7e/BBC_Earth_2023.svg" group-title="VARIOS",BBC Earth Romania (576i)
+https://rundle.tv/proxy5.php?src=https://cdn.sharkan.shop/ert/usergenrx8ofzq1kr-got.htm
 
 #EXTINF:-1 tvg-id="BBCEarth.uk@US" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/7e/BBC_Earth_2023.svg" group-title="VARIOS",BBC Earth US (1080p)
 https://amg00793-amg00793c6-vizio-us-2670.playouts.now.amagi.tv/playlist/amg00793-bbcstudios-bbcearthaall-vizious/playlist.m3u8
@@ -9098,6 +9115,9 @@ https://streaming.onnethn.com/CARTOONITO/playlist.m3u8
 #EXTINF:-1 tvg-id="CartoonitoMENA.uk@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Cartoonito_-_Logo_2021.svg/960px-Cartoonito_-_Logo_2021.svg.png" group-title="VARIOS",Cartoonito MENA (720p)
 http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_boomerang_hd/index.m3u8
 
+#EXTINF:-1 tvg-id="CartoonitoMENA.uk@Turkiye" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Cartoonito_-_Logo_2021.svg/960px-Cartoonito_-_Logo_2021.svg.png" group-title="VARIOS",Cartoonito MENA Turkiye (1080p)
+http://edge02.cdn.omxx.net/live/tr/tr/unit/cartoonito_hd/index.m3u8
+
 #EXTINF:-1 tvg-id="Cartoonito.sv" group-title="VARIOS" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Cartoonito_-_Logo_2021.svg/960px-Cartoonito_-_Logo_2021.svg.png",Cartoonito SD (Opc.1)
 http://181.119.177.253:8000/play/a01e/index.m3u8
 
@@ -12897,6 +12917,9 @@ http://102.129.186.182:81/discovery/index.m3u8
 #EXTINF:-1 tvg-id="DiscoveryChannel.no@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png" group-title="VARIOS",Discovery Channel (Norway) (1080p)
 http://edge02.cdn.omxx.net/live/no/no/discovery/discovery_channel_hd/index.m3u8
 
+#EXTINF:-1 tvg-id="DiscoveryChannel.ro@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png" group-title="VARIOS",Discovery Channel (Romania) (576i)
+https://rundle.tv/proxy5.php?src=https://cdn.sharkan.shop/disco/usergenrxljmx9sgd09u.m3u8
+
 #EXTINF:-1 tvg-id="DiscoveryChannel.uk@UK" tvg-logo="https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb2401.png" group-title="VARIOS",Discovery Channel (United Kingdom) (720p)
 http://85.237.89.70:9590/uk-s/Discovery-Channel/index.m3u8
 
@@ -13256,6 +13279,9 @@ https://nlb2-live.emitstream.com/hls/3mn7wpcv7hbmxmdzaxap/master.m3u8
 
 #EXTINF:-1 tvg-id="DitisHelmond.nl@SD" tvg-logo="https://i.imgur.com/fGAaBAs.png" group-title="VARIOS",Dit is Helmond (480p)
 http://ms2.mx-cd.net/tv/Omroep_Helmond.smil/chunklist.m3u8
+
+#EXTINF:-1 tvg-id="Diva.ro@SD" tvg-logo="https://i.imgur.com/bgBZgW0.png" group-title="VARIOS",Diva SD (576i)
+https://rundle.tv/proxy5.php?src=https://thor1.syndula001.cfd/diva/usergenm48Qhxrnd.m3u8
 
 #EXTINF:-1 tvg-id="Divinity.es@SD" tvg-logo="https://i.imgur.com/o7fvEr6.png" group-title="VARIOS",Divinity (720p)
 http://edge02.cdn.omxx.net/live/es/es/unit/divinity/index.m3u8
@@ -14376,8 +14402,8 @@ https://live.eltv.az/live/eltv/playlist.m3u8
 #EXTINF:-1 tvg-id="ElWatania1.tn@SD" tvg-logo="https://i.imgur.com/gNr2V14.png" group-title="VARIOS",El Watania 1 (1080i)
 https://sw1.tanitweb.net/TunisiaTV/_definst_/watania1/chunklist.m3u8
 
-#EXTINF:-1 tvg-id="ElWatania2.tn@SD" tvg-logo="https://i.imgur.com/kgkrD3V.png" group-title="VARIOS",El Watania 2 (1080p)
-https://sw1.tanitweb.net/TunisiaTV/_definst_/watania2/playlist.m3u8?DVR
+#EXTINF:-1 tvg-id="ElWatania2.tn@SD" tvg-logo="https://i.imgur.com/kgkrD3V.png" group-title="VARIOS",El Watania 2 (1080i)
+https://sw1.tanitweb.net/TunisiaTV/_definst_/watania2/chunklist.m3u8
 
 #EXTINF:-1 tvg-id="ElHeddafTV.dz@SD" tvg-logo="https://i.imgur.com/cDkIDIA.png" group-title="VARIOS",El-Heddaf TV (1080p)
 http://edge02.cdn.omxx.net/live/ar/dz/xx/el_heddaf/index.m3u8
@@ -16593,7 +16619,7 @@ https://31u.duckdns.org/hls/stream.m3u8
 #EXTINF:-1 tvg-id="FREEDOM.ua@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/FreeDOMUAlogo.svg/960px-FreeDOMUAlogo.svg.png" group-title="VARIOS",FREEDOM (1080p)
 https://dash4.antik.sk/live/test_uatv/playlist.m3u8
 
-#EXTINF:-1 tvg-id="Freeform.us@West" tvg-logo="https://i.ibb.co/qYtLJt8Q/IMG-2280.png" group-title="VARIOS",Freeform West (480p)
+#EXTINF:-1 tvg-id="Freeform.us@West" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Freeform_2022_pink.svg/1920px-Freeform_2022_pink.svg.png" group-title="VARIOS",Freeform West (480p)
 http://edge02.cdn.omxx.net/live/en/us/unit/freeform/index.m3u8
 
 #EXTINF:-1 group-title="VARIOS" tvg-logo="https://www.parsatv.com/index_files/channels/freetvaccion.png", FreeTV Acción
@@ -24137,6 +24163,11 @@ https://live2.telemicro.com.do/abr/live/ref-a-live-telecentrocast-1080p/playlist
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0 OS/10.0.26300
 https://live2.telemicro.com.do/abr/live/ref-a-live-telemicrocast-1080p/playlist_dvr.m3u8
 
+#EXTINF:-1 tvg-id="One.de@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/One_2022.svg/960px-One_2022.svg.png" http-referrer="mcdn-one.ard.de" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36" group-title="VARIOS",One (Germany) HD (360p) [Geo-blocked]
+#EXTVLCOPT:http-referrer=mcdn-one.ard.de
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+https://mcdn-one.ard.de/ardone/hls/master-360p-1200.m3u8
+
 #EXTINF:-1 tvg-id="WELT.de@SD" tvg-logo="https://i.imgur.com/s4TZoxx.png" http-referrer="https://s5.hopslan.com" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36" group-title="VARIOS",WELT (576p)
 #EXTVLCOPT:http-referrer=https://s5.hopslan.com
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
@@ -24151,6 +24182,16 @@ https://rbhlslive.akamaized.net/hls/live/2020435/rbfs/master-360p-1200.m3u8
 #EXTVLCOPT:http-referrer=https://w1.hopslan.com
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
 https://w1.hopslan.com/RTLup0/tracks-v1a1/mono.m3u8
+
+#EXTINF:-1 tvg-id="SRF1.ch@SD" tvg-logo="https://i.imgur.com/xgml2Pl.png" http-referrer="https://lsvs-srf1-d.akamaized.net/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36" group-title="VARIOS",SRF 1 (576p) [Geo-blocked]
+#EXTVLCOPT:http-referrer=https://lsvs-srf1-d.akamaized.net/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+https://lsvs-srf1-d.akamaized.net/out/v1/lsvs/srf-1/cmaf-dash-widevine-l3/dash-master.mpd
+
+#EXTINF:-1 tvg-id="SRFzwei.ch@SD" tvg-logo="https://i.imgur.com/887SKjm.png" http-referrer="https://lsvs-srfzwei-d.akamaized.net" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36" group-title="VARIOS",SRF zwei (576p) [Geo-blocked]
+#EXTVLCOPT:http-referrer=https://lsvs-srfzwei-d.akamaized.net
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+https://lsvs-srfzwei-d.akamaized.net/out/v1/lsvs/srf-2/cmaf-dash-widevine-l3/dash-master.mpd
 
 #EXTINF:-1 tvg-id="TELE5.de@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Tele_5_Logo_2021.svg/500px-Tele_5_Logo_2021.svg.png" http-referrer="https://w1.hopslan.com/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36" group-title="VARIOS",TELE 5 (576p)
 #EXTVLCOPT:http-referrer=https://w1.hopslan.com/
@@ -24337,6 +24378,16 @@ https://webtvstream.bhtelecom.ba/hls13/bhrtportal_hd_1200.m3u8
 #EXTINF:-1 tvg-id="LuxeTVMongolia.mn@SD" tvg-logo="https://i.postimg.cc/N0hvnVRk/Screenshot-2026-10-19-at-09-32-28.png" http-user-agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.2 Safari/605.1.15" group-title="VARIOS",Luxe TV Mongolia [Geo-blocked]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.2 Safari/605.1.15
 https://xykt-fix.github.io/channel/ottliv-038/index.m3u8
+
+#EXTINF:-1 tvg-id="SRFernsehen.de@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/SR_Fernsehen_Logo_2023.svg/960px-SR_Fernsehen_Logo_2023.svg.png" http-referrer="sr-live.ard-mcdn.de" http-user-agent="Mozilla/5.0 (Linux; Android 17; SM-S936B Build/CP2A .260605.016; wy) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/161.0.8219.7 Mobile Safari/537.36" group-title="VARIOS",SR Fernsehen HD (576p) [Geo-blocked]
+#EXTVLCOPT:http-referrer=sr-live.ard-mcdn.de
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 17; SM-S936B Build/CP2A .260605.016; wy) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/161.0.8219.7 Mobile Safari/537.36
+https://sr-live.ard-mcdn.de/sr/live/hls/de/master540p1600.m3u8
+
+#EXTINF:-1 tvg-id="ARDalpha.de@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/ARD_alpha.svg/960px-ARD_alpha.svg.png" http-referrer="mcdr.br.de" http-user-agent="Mozilla/5.0 (Linux; Android 17:; SM-S936B Build/CP2A.260605.016; wv) AppleWebKit/537.36 (KHTML,like Gecko) Verslon/4.0 Chrome/161.0.8219.7 Mobile Safari/537.36" group-title="VARIOS",ARD-alpha HD (576p) [Geo-blocked]
+#EXTVLCOPT:http-referrer=mcdr.br.de
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 17:; SM-S936B Build/CP2A.260605.016; wv) AppleWebKit/537.36 (KHTML,like Gecko) Verslon/4.0 Chrome/161.0.8219.7 Mobile Safari/537.36
+https://mcdn.br.de/br/fs/ard_alpha/hls/de/master540p1600.m3u8
 
 #EXTINF:-1 tvg-logo="https://i.imgur.com/QdOGJes.png" group-title="VARIOS", Like TV Folklore (Perú - Nacional)
 https://play.folkloretv.pe/StreamSD/index.m3u8
@@ -26793,14 +26844,6 @@ https://183.giatvcdn.com/ssh101/ssh101/montonestvrd/chunks.m3u8
 #EXTINF:-1 tvg-id="MontrealGreekTV.ca@SD" tvg-logo="https://i.imgur.com/Y5YnUit.png" group-title="VARIOS",Montreal Greek TV (480p)
 http://live.greektv.ca/hls1/greektv.m3u8
 
-#EXTINF:-1 tvg-id="MonumentalTV.py@SD" tvg-logo="https://i.imgur.com/kEcOYML.png" http-referrer="https://www.monumental.com.py/" group-title="VARIOS",Monumental TV (1080p)
-#EXTVLCOPT:http-referrer=https://www.monumental.com.py/
-https://copacogen.desdeparaguay.net/monumentaltv/monumentaltv_alta/playlist.m3u8?admin=tvaccion
-
-#EXTINF:-1 tvg-id="MonumentalTV.py@SD" tvg-logo="https://i.imgur.com/kEcOYML.png" http-referrer="https://www.monumental.com.py/" group-title="VARIOS",Monumental TV (1080p)
-#EXTVLCOPT:http-referrer=https://www.monumental.com.py/
-https://copacogen.desdeparaguay.net/monumentaltv/monumentaltv_alta/playlist.m3u8?admin=tvaccion
-
 #EXTINF:-1 tvg-logo="https://i.imgur.com/kEcOYML.png" group-title="VARIOS" ,Monumental TV HD
 #EXTVLCOPT:http-referrer=https://www.monumental.com.py//tv
 https://copacogen.desdeparaguay.net/monumentaltv/monumentaltv_med/playlist.m3u8?admin=tvaccion
@@ -28744,7 +28787,7 @@ https://freem3u.xyz/api/live/play.m3u8?vid=106
 https://freem3u.xyz/api/live/play.m3u8?vid=106
 
 #EXTINF:-1 tvg-id="NHLAntenaPlay.ro@SD" tvg-logo="https://assets.antenaplay.ro/2024/10/25/SN0nevshXwKDcZ2Tw1jm.png" group-title="VARIOS",NHL AntenaPlay (576p) [Not 24/7]
-https://stream1.antenaplay.ro/promo/nhl-19-2012/chunklist.m3u8
+https://stream1.antenaplay.ro/promo/nhl-27-2812/chunklist.m3u8
 
 #EXTINF:-1 tvg-id="NHLNetwork.us@SD" tvg-logo="https://i.imgur.com/UNZ8bef.png" group-title="VARIOS",NHL Network (1080p)
 http://edge02.cdn.omxx.net/live/en/us/unit/nhl_network/index.m3u8
@@ -28992,9 +29035,6 @@ http://5.175.174.49:1234/stream/maxtvhr/nicktoonshr-1/master.m3u8
 #EXTINF:-1 tvg-id="NicktoonsArabia.ae@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/d/d8/Nicktoons_UK_Logo_2014.png" group-title="VARIOS",Nicktoons Arabia (1080i)
 http://85.237.89.159:3342/ar-s/OSN-Nick-Toons-HD/index.m3u8
 
-#EXTINF:-1 tvg-id="NicktoonsScandinavia.nl@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/d/d8/Nicktoons_UK_Logo_2014.png" group-title="VARIOS",Nicktoons Scandinavia (576p)
-http://edge02.cdn.omxx.net/live/se/se/nickelodeon/nicktoons/index.m3u8
-
 #EXTINF:-1 tvg-id="NickToons.au@AU" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Nicktoons_Logo_2023.svg/1920px-Nicktoons_Logo_2023.svg.png" http-user-agent="otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56" group-title="VARIOS",NickToons [Geo-blocked]
 #EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 https://i.mjh.nz/.r/10-nicktoons.m3u8
@@ -29054,10 +29094,6 @@ http://39.134.115.163:8080/PLTV/88888910/224/3221225726/index.m3u8
 
 #EXTINF:-1 tvg-id="NinjaKidzTV.us@SD" tvg-logo="https://i.imgur.com/7EngqUi.png" group-title="VARIOS",Ninja Kidz TV (1080p)
 https://playworksdigital-ninjakidztv-1-us.vizio.wurl.tv/playlist.m3u8
-
-#EXTINF:-1 tvg-id="NipponTV.jp@JOAXDTV" tvg-logo="https://i.imgur.com/IxD8V5X.png" http-referrer="https://mov3.co/" group-title="VARIOS",Nippon TV
-#EXTVLCOPT:http-referrer=https://mov3.co/
-https://ntv5.mov3.co/hls/ntv.m3u8
 
 #EXTINF:-1 tvg-id="NitidaTV.do@SD" tvg-logo="https://i.imgur.com/z9JkxcM.png" group-title="VARIOS",Nitida TV (720p) [Not 24/7]
 https://vs20.live.opencaster.com/bznudxxdtppv/index.m3u8
@@ -34450,6 +34486,9 @@ https://stream14.polskieradio.pl/pr4_video/video_pr4.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="RadostMoya.ru@SD" tvg-logo="https://i.imgur.com/B5FA62o.png" group-title="VARIOS",Radost Moya (576p)
 http://31.148.48.15/Radost_moya/index.m3u8
 
+#EXTINF:-1 tvg-id="RadyoGunes.tr@SD" tvg-logo="https://www.radyogunes.com/radiodns/logos/gunes-fm-600x600.png" group-title="VARIOS",Radyo Gunes (360p)
+https://hls.radyogunes.com/live-video/visual.m3u8
+
 #EXTINF:-1 tvg-id="Ragni.in@SD" tvg-logo="https://papaji.freetvindia.com/media/Ragni.png" group-title="VARIOS",Ragni (360p)
 https://samitaorigin.tangotv.in/RAGNITV/SAMITAORIGIN/index.m3u8
 
@@ -35098,6 +35137,12 @@ http://tv02.logicahost.com.br:1935/rederc/rederc/live.m3u8
 
 #EXTINF:-1 tvg-id="RedeRC.br@SD" tvg-logo="https://i.imgur.com/y9dqo3f.png" group-title="VARIOS",Rede RC (720p) [Not 24/7]
 http://tv02.logicahost.com.br:1935/rederc/rederc/live.m3u8
+
+#EXTINF:-1 tvg-id="REDESBC.br@HD" tvg-logo="https://i.ibb.co/wFN65L6s/IMG-20261221-WA0000.jpg" group-title="VARIOS",REDE SBC
+https://video01.brascast.com/rede1250/rede1250/playlist.m3u8
+
+#EXTINF:-1 tvg-id="REDESBC.br@HD" tvg-logo="https://i.ibb.co/wFN65L6s/IMG-20261221-WA0000.jpg" group-title="VARIOS",REDE SBC
+https://video01.brascast.com/rede1250/rede1250/playlist.m3u8
 
 #EXTINF:-1 tvg-id="RedeSeculo21.br@SD" tvg-logo="" group-title="VARIOS",Rede Seculo 21 (720p)
 http://186.219.52.187/seculo21/index.m3u8
@@ -42790,7 +42835,7 @@ http://88.212.15.50/live/test_travel_channel_hd_hevc/playlist.m3u8
 #EXTINF:-1 tvg-id="TravelChannel.hu@SD" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/a/a3/Travel_Channel_2D_2014.svg/revision/latest?cb=20180112215118" group-title="VARIOS",Travel Channel (Hungary)
 http://88.212.7.14/live/travel_hun/index.m3u8
 
-#EXTINF:-1 tvg-id="TravelChannel.us@East" tvg-logo="https://i.imgur.com/RmHGeP1.png" group-title="VARIOS",Travel Channel (United States) (1080p)
+#EXTINF:-1 tvg-id="TravelChannel.us@East" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/2018_Travel_Channel_logo.svg/1920px-2018_Travel_Channel_logo.svg.png" group-title="VARIOS",Travel Channel (United States) (1080p)
 http://edge02.cdn.omxx.net/live/en/us/unit/travel_channel/index.m3u8
 
 #EXTINF:-1 tvg-id="TravelChannelEMEA.uk@SD" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Travel_Channel_-_Logo.svg/3840px-Travel_Channel_-_Logo.svg.png?utm_source=pl.wikipedia.org&utm_campaign=index&utm_content=thumbnail" group-title="VARIOS",Travel Channel EMEA (720p)
@@ -47090,6 +47135,9 @@ https://rundle.tv/proxy5.php?src=https://atlantida1.aquax001.shop/epi/usergendxt
 #EXTINF:-1 tvg-id="ViasatEpicDrama.uk@Ukraine" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/e1/Viasat_Epic_Drama_2026.svg" group-title="VARIOS",Viasat Epic Drama Ukraine (576p)
 http://195.189.60.253/118/index.m3u8
 
+#EXTINF:-1 tvg-id="ViasatExplore.ro@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/71/Viasat_Explore_2026.svg" group-title="VARIOS",Viasat Explore (Romania) (576i)
+https://rundle.tv/proxy5.php?src=https://cdn.doloresmanga.xyz/vexplr/usergenrnd7ke5lgt.m3u8
+
 #EXTINF:-1 tvg-id="ViasatExplore.ua@SD" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/f/f9/Viasat_Explore_2026_II.svg/revision/latest?cb=20260515082447" group-title="VARIOS",Viasat Explore (Ukraine) (576p)
 http://dtv.vol.net.ua/Viasat-Explore/index.m3u8
 
@@ -47099,6 +47147,9 @@ https://da9c49fa.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdX
 #EXTINF:-1 tvg-id="ViasatHistory.hu@SD" tvg-logo="https://i.imgur.com/wRP9XA7.png" group-title="VARIOS",Viasat History (Hungary)
 http://193.33.39.108:9007/play/a00p
 
+#EXTINF:-1 tvg-id="ViasatHistory.ro@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/9/9e/Viasat_History_2026.svg" group-title="VARIOS",Viasat History (Romania) (576i)
+https://rundle.tv/proxy5.php?src=https://cdn.doloresmanga.xyz/vhis/usergenrnd4v6g8eigt.m3u8
+
 #EXTINF:-1 tvg-id="ViasatKino.ro@SD" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/0/0f/Viasat_Kino_2025.svg/revision/latest?cb=20250506205346" group-title="VARIOS",Viasat Kino (Romania) (576i)
 http://91.235.165.117:8001/play/a055/index.m3u8
 
@@ -47107,6 +47158,9 @@ http://176.61.157.250/TV1000/index.m3u8
 
 #EXTINF:-1 tvg-id="ViasatNature.hu@SD" tvg-logo="https://i.imgur.com/ousRqqD.png" group-title="VARIOS",Viasat Nature (Hungary)
 http://193.33.39.108:9000/play/a05r
+
+#EXTINF:-1 tvg-id="ViasatNature.ro@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/2/24/Cropped-viasat-nature.png" group-title="VARIOS",Viasat Nature (Romania) (576i)
+https://rundle.tv/proxy5.php?src=https://cdn.doloresmanga.xyz/vnature/usergenrnd2g9eqk.m3u8
 
 #EXTINF:-1 tvg-id="viaTelePaese.fr@SD" tvg-logo="https://i.imgur.com/TLZsAKK.png" group-title="VARIOS",viaTelePaese (720p)
 https://srv.webtvmanager.fr:3970/live/viatelepaeselive.m3u8
