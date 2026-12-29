@@ -1407,8 +1407,8 @@ https://adultswim-vodlive.cdn.turner.com/live/robot-chicken/stream.m3u8
 #EXTINF:-1 tvg-id="AdultSwimSamuraiJack.us@SD" tvg-logo="https://i.imgur.com/UOZ4VTH.png" group-title="VARIOS",Adult Swim Samurai Jack (1080p) [Geo-blocked]
 https://adultswim-vodlive.cdn.turner.com/live/samurai-jack/stream.m3u8
 
-#EXTINF:-1 group-title="VARIOS" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Adult_Swim_2003_logo.svg/960px-Adult_Swim_2003_logo.svg.png",Adult Swim SD (Opc.1)
-http://186.33.1.71:8000/play/a0g4/index.m3u8
+#EXTINF:-1 group-title="VARIOS" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Adult_Swim_2003_logo.svg/960px-Adult_Swim_2003_logo.svg.png",Adult Swim SD
+http://147.75.122.125:8000/play/a018/index.m3u8
 
 #EXTINF:-1 group-title="VARIOS" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Adult_Swim_2003_logo.svg/960px-Adult_Swim_2003_logo.svg.png",Adult Swim SD (Opc.2)
 http://152.231.29.139:8000/play/a0ho/index.m3u8
@@ -11718,9 +11718,6 @@ https://live.teve.pro/live/oscar-martinez/index.m3u8
 #EXTINF:-1 tvg-id="CuriquingueTV.ec@SD" tvg-logo="https://i.imgur.com/oukGx28.png" group-title="VARIOS",Curiquingue TV (1080p)
 https://live.teve.pro/live/oscar-martinez/index.m3u8
 
-#EXTINF:-1 tvg-logo="https://i.imgur.com/oukGx28.png" group-title="ECUADOR", Curiquingue TV HD [No 24/7] (Pichincha)
-https://live.teve.pro/live/oscar-martinez/index.m3u8
-
 #EXTINF:-1 tvg-id="CurrentTimeTV.cz@SD" tvg-logo="https://i.imgur.com/hKo8ApU.png" group-title="VARIOS",Current Time TV (1080p)
 https://rfe-ingest.akamaized.net/hls/live/2033043/tvmc05/master.m3u8
 
@@ -11973,6 +11970,9 @@ http://179.0.104.255:8010/play/a04x/index.m3u8
 
 #EXTINF:-1 tvg-logo="https://i.imgur.com/2Z2EmZF.png" group-title="VARIOS",DAZN 1 HD [Opc.2]
 http://edge02.cdn.omxx.net/live/es/es/unit/dazn_1_fhd/index.m3u8
+
+#EXTINF:-1 tvg-logo="https://i.imgur.com/OGj3qf5.png" group-title="VARIOS",DAZN 2 HD
+http://179.0.104.255:8010/play/a04y/index.m3u8
 
 #EXTINF:-1 tvg-logo="https://i.imgur.com/2rXsq2m.png" group-title="VARIOS",DAZN 3 HD
 http://edge02.cdn.omxx.net/live/es/es/unit/dazn_3/index.m3u8
@@ -15073,9 +15073,6 @@ https://tv2.bitstreaming.net:3235/multi_live/play.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/OEsT0KN.png" group-title="VARIOS", F10 HD (El Alto / La Paz)
 https://tv2.bitstreaming.net:3235/multi_live/play.m3u8
 
-#EXTINF:-1 tvg-logo="https://i.ibb.co/WvksP6FB/Fabian-Vision.png" group-title="VARIOS", Fabian Vision [No 24/7]
-https://183.giatvcdn.com/ssh101/ssh101/fabiantv182/playlist.m3u8
-
 #EXTINF:-1 tvg-id="FabulosaEstereo1005FM.pa@SD" tvg-logo="https://i.imgur.com/YFmzkOp.png" group-title="VARIOS",Fabulosa Estereo 100.5 FM (720p)
 https://www.streaming507.net:19360/videofabulosa/videofabulosa.m3u8
 
@@ -15391,6 +15388,9 @@ https://cdn.vegasplus.us/vegas/ftv/playlist.m3u8
 #EXTINF:-1 tvg-id="FilinfoTV.bf@SD" tvg-logo="https://i.imgur.com/KG93Tvn.png" group-title="VARIOS",Filinfo TV (720p)
 https://d3t1ss6x7vm1uz.cloudfront.net/hls/master.m3u8
 
+#EXTINF:-1 tvg-logo="https://img-evg3.tv360.bitel.com.pe/peru-image/2026/05/26/23/177981261781/1666ae69c89b_480_270.png" group-title="VARIOS",Fillka TV
+https://live-evg5.tv360.bitel.com.pe/bitel/fillka/playlist.m3u8
+
 #EXTINF:-1 tvg-id="FilmArts.ar@Panregional" tvg-logo="https://i.imgur.com/ukdmEKD.png" group-title="VARIOS",Film & Arts (1080p)
 http://200.115.120.1:8000/play/ca131/index.m3u8
 
@@ -15587,10 +15587,10 @@ http://147.75.122.125:8000/play/a033/index.m3u8
 http://201.186.41.99:8001/play/a06l/index.m3u8
 
 #EXTINF:-1 tvg-logo="https://www.fmh.la/img/logo_flashback.png" group-title="VARIOS",FMH FlashBack
-http://86.87.15.10:8006/play/a032/index.m3u8
+http://201.186.41.99:8001/play/a06m/index.m3u8
 
 #EXTINF:-1 tvg-logo="https://www.fmh.la/img/logo_flashback.png" group-title="VARIOS",FMH FlashBack [Opc.2]
-http://201.186.41.99:8001/play/a06m/index.m3u8
+http://86.87.15.10:8006/play/a032/index.m3u8
 
 #EXTINF:-1 tvg-logo="https://go.wintv.pe/cache/logos256/FMH_KIDS.png" group-title="VARIOS",FMH Kids
 http://38.3.176.165:15002/play/a03b/index.m3u8
@@ -16988,7 +16988,7 @@ http://181.224.255.210:8001/play/a0qv/index.m3u8?hls
 http://45.167.1.136:8000/play/a02r
 
 #EXTINF:-1 tvg-id="Golden.sv" group-title="VARIOS" tvg-logo="https://i.imgur.com/NNd1lYl.png",Golden SD (Opc.3)
-http://186.33.1.71:8000/play/a0jv/index.m3u8
+http://190.0.240.195:8000/play/a09j/index.m3u8
 
 #EXTINF:-1 tvg-id="Goldmines.in@SD" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_GOLDMINES/images/LOGO_HD/image.png" group-title="VARIOS",Goldmines (576p)
 https://mumt04.tangotv.in/m18aqlK4GOLDMINES/index.m3u8
@@ -17617,13 +17617,13 @@ http://38.224.48.4:8000/play/a0mi/index.m3u8
 http://190.60.59.60:8000/play/a0pe/index.m3u8
 
 #EXTINF:-1 tvg-id="HBOPlus.ni" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Logohboplus2019.svg/960px-Logohboplus2019.svg.png" group-title="VARIOS",HBO Plus HD
-http://181.119.110.231:8080/play/a01a/index.m3u8
+http://168.228.44.241:9997/play/a00d/index.m3u8
 
 #EXTINF:-1 tvg-id="HBOPlus.ni" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Logohboplus2019.svg/960px-Logohboplus2019.svg.png" group-title="VARIOS",HBO Plus HD (Opc.2)
 http://45.5.117.188:8000/play/a011/index.m3u8
 
-#EXTINF:-1 tvg-id="HBOPlus.ni" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Logohboplus2019.svg/960px-Logohboplus2019.svg.png" group-title="VARIOS",HBO Plus SD (Opc.3)
-http://186.33.1.71:8000/play/a0l4/index.m3u8
+#EXTINF:-1 tvg-id="HBOPlus.ni" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Logohboplus2019.svg/960px-Logohboplus2019.svg.png" group-title="VARIOS",HBO Plus HD (Opc.3)
+http://38.95.86.104:61400/play/a069/index.m3u8
 
 #EXTINF:-1 tvg-id="HBOPop.ni" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/HBO_Pop.svg/960px-HBO_Pop.svg.png" group-title="VARIOS",HBO POP HD
 http://190.108.83.69:8000/play/a03k/index.m3u8
@@ -17656,7 +17656,7 @@ http://190.108.83.69:8000/play/a03y/index.m3u8
 http://186.33.57.64:9000/play/a00x/index.m3u8
 
 #EXTINF:-1 tvg-id="HBOXtreme.gt" group-title="VARIOS" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/HBO_Xtreme.svg/960px-HBO_Xtreme.svg.png",HBO XTREME HD [Opc.3]
-http://186.33.1.71:8000/play/a0l6/index.m3u8
+http://177.53.152.117:8000/play/a012/index.m3u8
 
 #EXTINF:-1 tvg-id="HBOXtremeLatinAmerica.us@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/HBO_Xtreme.svg/960px-HBO_Xtreme.svg.png" group-title="VARIOS",HBO Xtreme Latin America
 http://181.78.61.202:8000/play/a02a
@@ -17674,10 +17674,10 @@ http://15.204.246.24:8080/HBOPlusHD/index.m3u8
 http://167.250.223.26:9998/play/a00m/index.m3u8
 
 #EXTINF:-1 tvg-id="HBO2.sv" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/HBO2_logo.svg/960px-HBO2_logo.svg.png" group-title="VARIOS",HBO2 HD [Opc.2]
-http://181.119.110.231:8080/play/a019/index.m3u8
+http://45.238.54.249:8000/play/a01f/index.m3u8
 
 #EXTINF:-1 tvg-id="HBO2.sv" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/HBO2_logo.svg/960px-HBO2_logo.svg.png" group-title="VARIOS",HBO2 HD [Opc.3]
-http://186.33.1.71:8000/play/a00c/index.m3u8
+http://190.61.114.244:8417/play/a04n/index.m3u8
 
 #EXTINF:-1 tvg-id="HBTV.us@SD" tvg-logo="https://i.imgur.com/xADoSqE.png" group-title="VARIOS",HBTV (720p)
 https://reflect-huntingtonbeach.cablecast.tv/live-4/live/stream-1/live.m3u8
@@ -17945,8 +17945,8 @@ https://freem3u.xyz/api/live/play.m3u8?vid=9856
 #EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="VARIOS",History Channel HD
 http://181.119.177.253:8000/play/a020/index.m3u8
 
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="VARIOS",History Channel SD [Opc.2]
-http://186.33.47.113:8000/play/a08d/index.m3u8
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="VARIOS",History Channel HD [Opc.2]
+http://181.41.153.65:7782/play/a073/index.m3u8
 
 #EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="VARIOS",History Channel SD [Opc.3]
 http://190.117.20.34:8000/play/a0e4/index.m3u8
@@ -26897,7 +26897,7 @@ https://183.giatvcdn.com/ssh101/ssh101/multicanal/playlist.m3u8
 https://stmv1.novacasthd.in/multicanalec/multicanalec/playlist.m3u8
 
 #EXTINF:-1 tvg-logo="https://i.ibb.co/1JznRxPL/MC.png" group-title="VARIOS",MultiCinema
-http://181.119.110.231:8080/play/a03x/index.m3u8
+http://200.115.120.1:8000/play/a017/index.m3u8
 
 #EXTINF:-1 tvg-logo="https://i.ibb.co/1JznRxPL/MC.png" group-title="VARIOS",MultiCinema[Opc.2]
 http://45.5.117.57:8200/play/a02i/index.m3u8
@@ -26945,7 +26945,7 @@ http://191.97.55.72:8000/play/a0029/index.m3u8
 http://45.228.234.62:8000/play/a06o/index.m3u8
 
 #EXTINF:-1 tvg-id="Multipremier.sv" tvg-logo="https://i.ibb.co/jZsrJSzH/MP.png" group-title="VARIOS",Multipremier SD [Opc.3]
-http://186.33.1.71:8000/play/a0ij/index.m3u8
+http://186.33.7.209:8010/play/a0ij/index.m3u8
 
 #EXTINF:-1 tvg-logo="https://radiosargentina.com.ar/png/VI9SALTA.png" group-title="ARGENTINA",Multivision 9 - 35.1TV - Salta  TV - SA Salta
 https://radiosargentina.com.ar/php/artvDI.php?id=ARSASALTA__35.1MULTIVISIO
@@ -37281,6 +37281,9 @@ http://190.211.140.91:8081/SVTranscoder/SOLTVabr.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="SolTV.gt@SD" tvg-logo="https://i.ibb.co/YXYv8sf/logo-soltv2.png" group-title="VARIOS",Sol TV (Guatemala) (720p)
 https://cdn.streamhispanatv.net:3409/live/soltvlive.m3u8
 
+#EXTINF:-1 tvg-logo="https://i.imgur.com/TJHk6Va.png" group-title="VARIOS", Sol TV (Guinea Ecuatorial)
+https://stream.solmediaeg.com/soltv/soltv.m3u8
+
 #EXTINF:-1 tvg-logo="https://i.imgur.com/jaBxxpt.png" group-title="VARIOS",Sol TV [No 24/7]
 https://videostream.shockmedia.com.ar/hls/canalsoltv/canalsoltv.m3u8
 
@@ -39553,6 +39556,9 @@ https://tvstreaming.albpo.com/memfs/18dd99fc-d98e-41ad-b5e8-03f2d7f98bdb.m3u8
 #EXTINF:-1 tvg-id="TeleBrunca.cr@SD" tvg-logo="https://i.imgur.com/m3xu6Ms.png" group-title="VARIOS",TeleBrunca (720p) [Not 24/7]
 https://59ef525c24caa.streamlock.net/telebrunca/telebrunca/playlist.m3u8
 
+#EXTINF:-1 tvg-logo="https://i.imgur.com/m3xu6Ms.png" group-title="VARIOS",TeleBrunca HD (Zona Sur)
+https://k4.usastreams.com/telebrunca/telebrunca/playlist.m3u8
+
 #EXTINF:-1 tvg-id="Telecadena7y4.hn" tvg-logo="https://i.imgur.com/CsPkwD5.png" group-title="VARIOS",Telecadena 7y4 SD (Nacional) [Opc.1]
 http://186.33.0.57:8000/play/a04v/index.m3u8
 
@@ -40085,6 +40091,9 @@ http://45.5.118.136:8888/play/a015/index.m3u8
 #EXTINF:-1 group-title="VARIOS" tvg-logo="https://i.imgur.com/DVASpQj.png",Telemundo Miami [Opc.5]
 http://168.228.44.241:9997/play/a07c/index.m3u8
 
+#EXTINF:-1 group-title="VARIOS" tvg-logo="https://i.imgur.com/DVASpQj.png",Telemundo Miami [Opc.6]
+http://45.192.3.47:8000/play/a0hp/index.m3u8
+
 #EXTINF:-1 tvg-logo="https://i.imgur.com/DVASpQj.png" group-title="VARIOS",Telemundo Noticias Ahora
 https://d3rciv7av2te5a.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-plex/master.m3u8?ads.xumo_channelId=88889467
 
@@ -40132,6 +40141,9 @@ http://190.120.26.242:8000/play/a07z/index.m3u8
 
 #EXTINF:-1 group-title="VARIOS" tvg-logo="https://i.imgur.com/DVASpQj.png",Telemundo USA [Opc.4]
 http://167.249.23.67:8000/play/a04l/index.m3u8
+
+#EXTINF:-1 group-title="VARIOS" tvg-logo="https://i.imgur.com/DVASpQj.png",Telemundo USA [Opc.5]
+http://181.119.233.211:8000/play/a032
 
 #EXTINF:-1 tvg-id="TeleMusikSenegal.sn@SD" tvg-logo="https://i.imgur.com/dPAPLsd.png" group-title="VARIOS",TeleMusik Senegal (720p)
 https://58c04fb1d143f.streamlock.net/rezopropartner_1_live/rezopropartner_1_live/playlist.m3u8
@@ -45374,6 +45386,9 @@ http://181.66.249.246:8000/play/a0dy/index.m3u8
 #EXTINF:-1 tvg-id="UniversalPremiere.ni" tvg-logo="https://i.imgur.com/KdFk80C.png" group-title="VARIOS",Universal Premiere West HD Dual [EN/LAT]
 http://45.130.161.15:8000/play/a03g/index.m3u8
 
+#EXTINF:-1 tvg-id="UniversalTV.sv" tvg-logo="https://i.imgur.com/jnjvR5f.png" group-title="VARIOS",Universal TV HD
+http://200.49.242.13:8000/play/a01a/index.m3u8
+
 #EXTINF:-1 tvg-id="UniversalTV.sv" group-title="VARIOS" tvg-logo="https://i.imgur.com/jnjvR5f.png",Universal TV HD [Opc.2]
 http://181.65.191.173:8069/play/a0gl
 
@@ -45391,9 +45406,6 @@ http://38.134.250.110:8000/play/a006/index.m3u8
 
 #EXTINF:-1 tvg-id="UniversalTVLatinAmerica.us@Mexico" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Universal_TV_logo.svg/960px-Universal_TV_logo.svg.png" group-title="VARIOS",Universal TV Latin America Mexico (720p)
 https://streaming.onnethn.com/UNIVERSAL_HD/playlist.m3u8
-
-#EXTINF:-1 tvg-id="UniversalTV.sv" tvg-logo="https://i.imgur.com/jnjvR5f.png" group-title="VARIOS",Universal TV SD
-http://186.33.1.71:8000/play/a0ih/index.m3u8
 
 #EXTINF:-1 tvg-id="UniversalTV.sv" group-title="VARIOS" tvg-logo="https://i.imgur.com/jnjvR5f.png",Universal TV SD [Opc.3]
 http://181.143.237.211:85/tsfile/live/1081_1.m3u8?key=txiptv&playlive=1&authid=0
@@ -46503,9 +46515,6 @@ https://edge.enhdtv.com/vostv/index.m3u8
 
 #EXTINF:-1 tvg-id="VosTV.ni@SD" tvg-logo="https://i.imgur.com/Lbi87xv.png" group-title="VARIOS",Vos TV (Nicaragua) (720p) [Not 24/7]
 http://ott.streann.com:8080/loadbalancer/services/public/channels/59e60c4997381ef50d15c041/playlist.m3u8
-
-#EXTINF:-1 tvg-logo="https://cdn.teleon.tv/logo/vos-y-tv-ec.png" group-title="ECUADOR", Vos y TV
-https://cloud37.ecuatel.com/vostv/live/manifest.m3u8
 
 #EXTINF:-1 tvg-id="VosyTV.ec@SD" tvg-logo="https://i.imgur.com/294FDCB.png" group-title="VARIOS",Vos y TV (720p) [Not 24/7]
 https://cloud37.ecuatel.com/vostv/live/manifest.m3u8
