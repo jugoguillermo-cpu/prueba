@@ -14587,6 +14587,9 @@ https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00567-estrellamedia-estrellagames-e
 #EXTINF:-1 tvg-logo="https://i.imgur.com/IZxjnyp.png" group-title="VARIOS", Estrella TV HD (Nacional)
 https://estrellatv-oando.amagi.tv/playlist.m3u8
 
+#EXTINF:-1 tvg-logo="https://carjocosa.space/studio/logo.png" group-title="VARIOS",Estudio + TV HD
+https://vd01.streaminghd.net.ar:3113/hybrid/play.m3u8
+
 #EXTINF:-1 tvg-logo="https://radiosargentina.com.ar/png/VIEST9DJ.png" group-title="ARGENTINA",Estudio - 100.3 TV - 9 de Julio - BA Buenos Aires
 https://radiosargentina.com.ar/php/artvDI.php?id=ARBA9_DE_100.3_ESTUDIO___
 
@@ -39724,6 +39727,9 @@ https://g2.mc-hor.transport.edge-access.net/a05/ngrp:elochotv-100168_all/Playlis
 #EXTINF:-1 tvg-id="TelefeTucuman.ar@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Telefe_Tucum%C3%A1n_%282018%29.png/960px-Telefe_Tucum%C3%A1n_%282018%29.png" group-title="VARIOS",Telefe Tucuman (1080p)
 https://g2.mc-hor.transport.edge-access.net/a05/ngrp:elochotv-100168_all/Playlist.m3u8?sense=true
 
+#EXTINF:-1 tvg-id="" tvg-logo="https://i.imgur.com/HNcCX3h.png" group-title="ARGENTINA",Telefe [YouTube] (Argentina)
+https://www.youtube.com/watch?v=I_QlnFiy6RY
+
 #EXTINF:-1 tvg-logo="https://i.ibb.co/yn5M8dw/telefides-costa-rica.png" group-title="VARIOS",Telefides [No 24/7](Costa Rica)
 https://5eac7b031d945.streamlock.net/TELEFIDES/TELEFIDES/playlist.m3u8
 
@@ -46459,6 +46465,9 @@ https://edge.enhdtv.com/vostv/index.m3u8
 
 #EXTINF:-1 tvg-id="VosTV.ni@SD" tvg-logo="https://i.imgur.com/Lbi87xv.png" group-title="VARIOS",Vos TV (Nicaragua) (720p) [Not 24/7]
 http://ott.streann.com:8080/loadbalancer/services/public/channels/59e60c4997381ef50d15c041/playlist.m3u8
+
+#EXTINF:-1 tvg-logo="https://cdn.teleon.tv/logo/vos-y-tv-ec.png" group-title="ECUADOR", Vos y TV
+https://cloud37.ecuatel.com/vostv/live/manifest.m3u8
 
 #EXTINF:-1 tvg-id="VosyTV.ec@SD" tvg-logo="https://i.imgur.com/294FDCB.png" group-title="VARIOS",Vos y TV (720p) [Not 24/7]
 https://cloud37.ecuatel.com/vostv/live/manifest.m3u8
